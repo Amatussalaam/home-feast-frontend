@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Feast</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bowl-food"></i>
+            Home Feast
+        </div>
+
+        <div class="nav-search">
+            <input type="text" placeholder="Search food, chefs, cuisines...">
+            <button>
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+<div class="nav-links">
+
+    <a href="become-chef.html">Become a Chef</a>
+
+    <button
+        onclick="window.location.href='login.html'"
+        type="button"
+        class="login-btn">
+
+        Login
+
+    </button>
+
+    <button
+        onclick="window.location.href='signup.html'"
+        type="button"
+        class="signup-btn">
+
+        Sign Up
+
+    </button>
+<button onclick="logout()"
+type="button"
+class="logout-btn">
+
+Logout
+
+</button>
+</div>
+    </nav>
+<!-- SECOND NAVIGATION -->
+
+<div class="menu-nav">
+
+    <a href="#hero">
+
+        🏠 Home
+
+    </a>
+
+    <a href="#categories">
+
+        🍽 Categories
+
+    </a>
+
+    <a href="#specials">
+
+        ⭐ Today's Specials
+
+    </a>
+
+    <a href="subscription.html">
+
+        📋 Subscription Plans
+
+    </a>
+
+    <a href="cart.html" class="menu-cart">
+
+        🛒 Cart
+
+        <span id="cartCount">
+
+            0
+
+        </span>
+
+    </a>
+
+    <a href="my-subscription.html">
+        My Subscription
+    </a>
+    <a href="orders.html">
+
+        📦 My Orders
+
+    </a>
+
+</div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                🍱 Trusted Homemade Food Platform
+            </span>
+
+            <h1>
+                Homemade Food,
+                <span>Delivered Fresh</span>
+                Every Day
+            </h1>
+
+            <p>
+                <p>
+Explore freshly prepared homemade dishes across every category.
+</p>
+            </p>
+
+            <div class="hero-buttons">
+                <button class="order-btn">
+                    Order Food
+                </button>
+
+                <button class="chef-btn">
+                    Become a Chef
+                </button>
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>10K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+
+                <div>
+                    <h3>500+</h3>
+                    <p>Home Chefs</p>
+                </div>
+
+                <div>
+                    <h3>50K+</h3>
+                    <p>Meals Delivered</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="floating-card card1">
+                🥗 Healthy Homemade Meals
+            </div>
+            <div class="floating-card card2">
+                ⭐ 4.9 Average Rating
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800"
+                alt="Food">
+
+         
+
+        </div>
+
+    </section>
+    
+ <section id="categories" class="categories-section">
+
+    <div class="section-header">
+
+        <span class="section-badge">
+            Explore Categories
+        </span>
+
+        <h2>
+            Find Your Favorite Homemade Meals
+        </h2>
+
+        <p>
+            From healthy breakfasts to delicious desserts, discover meals
+            lovingly prepared by local home chefs.
+        </p>
+
+    </div>
+
+    
+    <div class="category-grid">
+
+    <div onclick="location.href='category.html?category=Breakfast'" class="category-card">
+        <div class="category-icon">   <img src="images/breakfast.jpg" alt="breakfast"></div>
+        <h3>Breakfast</h3>
+        <p>Start your day with fresh and energizing homemade breakfasts.</p>
+    </div>
+
+    <div onclick="location.href='category.html?category=Tiffins'" class="category-card">
+        <div class="category-icon"><img src="images/tiffin.jpg" alt="tiffin"></div>
+        <h3>Tiffins</h3>
+        <p>Light, tasty, and traditional tiffins prepared with care.</p>
+    </div>
+
+    <div class="category-card">
+        <div onclick="location.href='category.html?category=Lunch'" class="category-icon">
+         <img src="images/lunch.jpeg" alt="lunch">
+        </div>
+        <h3>Lunch</h3>
+        <p>Wholesome homemade lunches that feel just like home.</p>
+    </div>
+
+    <div onclick="location.href='category.html?category=Dinner'" class="category-card">
+        <div class="category-icon"><img src="images/dinner.jpg" alt="dinner"></div>
+        <h3>Dinner</h3>
+        <p>Comforting evening meals made fresh by local home chefs.</p>
+    </div>
+
+    <div onclick="location.href='category.html?category=Healthy Meals'" class="category-card">
+        <div class="category-icon">
+            <img src="images/healthy meal.jpeg" alt="healthy meal">
+        </div>
+        <h3>Healthy Meals</h3>
+        <p>Nutritious and balanced dishes crafted for a healthier lifestyle.</p>
+    </div>
+
+   
+    <div onclick="location.href='category.html?category=Veg'" class="category-card">
+        <div class="category-icon">
+            <img src="images/veg.jpg" alt="veg">
+        </div>
+        <h3>Veg</h3>
+        <p>Delicious vegetarian meals packed with flavor and goodness.</p>
+    </div>
+
+ <div onclick="location.href='category.html?category=Nonveg'" class="category-card">
+        <div class="category-icon">
+            <img src="images/non veg.jpg" alt="non veg">
+        </div>
+        <h3>Non-Veg</h3>
+        <p>Chicken, mutton, fish, kebabs, biryanis and more.</p>
+    </div>
+
+    <div onclick="location.href='category.html?category=Desserts'" class="category-card">
+        <div class="category-icon">
+            <img src="images/dessert.jpg" alt="dessert">
+        </div>
+        <h3>Desserts</h3>
+        <p>Sweet homemade treats to satisfy every craving.</p>
+    </div>
+
+    <div onclick="location.href='category.html?category=Beverages'" class="category-card">
+        <div class="category-icon">
+            <img src="images/bevarages.jpg" alt="bevarages">
+        </div>
+        <h3>Beverages</h3>
+        <p>Refreshing juices, shakes, teas and traditional drinks.</p>
+    </div>
+
+    <div onclick="location.href='category.html?category=Bakery'" class="category-card">
+        <div class="category-icon">
+            <img src="images/bakery.jpg" alt="bakery">
+        </div>
+        <h3>Bakery</h3>
+        <p>Freshly baked breads, cakes, cookies and pastries.</p>
+    </div>
+    <div onclick="location.href='category.html?category=Cravings Corner'" class="category-card">
+        <div class="category-icon">
+            <img src="images/craving corner.jpg" alt="cravings corner">
+        </div>
+        <h3>Cravings Corner</h3>
+        <p>Delicious grab-and-go favorites for any craving. </p>
+    </div>
+    <div onclick="location.href='category.html?category=Combo Meal'" class="category-card">
+        <div class="category-icon"><img src="images/combo meal.jpg" alt="combo meal"></div>
+        <h3>Combo Meal</h3>
+        <p>Generous meal combos perfect for sharing with loved ones.</p>
+    </div>
+
+</div>
+</div>
+ </section>
+<section class="chefs">
+
+    <div class="section-header">
+        <span class="section-badge">Top Rated Home Chefs</span>
+        <h2>Popular Home Chefs Near You</h2>
+        <p>
+            Discover trusted chefs serving delicious homemade meals every day.
+        </p>
+    </div>
+
+    <div class="chef-grid">
+
+        <div class="chef-card">
+
+            <div class="chef-image">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                <span class="verified">✓ Verified</span>
+            </div>
+
+            <div class="chef-info">
+                <h3>Lakshmi's Kitchen</h3>
+
+                <div class="chef-meta">
+                    <span>⭐ 4.9</span>
+                    <span>🕒 25-30 min</span>
+                </div>
+
+                <p>South Indian Specialist</p>
+
+                <button>View Menu</button>
+            </div>
+
+        </div>
+
+        <div class="chef-card">
+
+            <div class="chef-image">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                <span class="verified">✓ Verified</span>
+            </div>
+
+            <div class="chef-info">
+                <h3>Rahul's Kitchen</h3>
+
+                <div class="chef-meta">
+                    <span>⭐ 4.8</span>
+                    <span>🕒 20-25 min</span>
+                </div>
+
+                <p>North Indian Meals</p>
+
+                <button>View Menu</button>
+            </div>
+
+        </div>
+
+        <div class="chef-card">
+
+            <div class="chef-image">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+                <span class="verified">✓ Verified</span>
+            </div>
+
+            <div class="chef-info">
+                <h3>Anita's Kitchen</h3>
+
+                <div class="chef-meta">
+                    <span>⭐ 4.9</span>
+                    <span>🕒 30-35 min</span>
+                </div>
+
+                <p>Healthy Meal Expert</p>
+
+                <button>View Menu</button>
+            </div>
+
+        </div>
+
+        <div class="chef-card">
+
+            <div class="chef-image">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+                <span class="verified">✓ Verified</span>
+            </div>
+
+            <div class="chef-info">
+                <h3>Arjun's Kitchen</h3>
+
+                <div class="chef-meta">
+                    <span>⭐ 4.7</span>
+                    <span>🕒 25-30 min</span>
+                </div>
+
+                <p>Homestyle Family Meals</p>
+
+                <button>View Menu</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section id="specials" class="specials">
+
+    <div class="section-header">
+        <span class="section-badge">Today's Specials</span>
+
+        <h2>Freshly Prepared For You</h2>
+
+        <p>
+            Handpicked homemade meals loved by our customers.
+        </p>
+    </div>
+
+    <div class="special-grid">
+
+        <!-- CARD 1 -->
+ <div class="food-card">
+
+            <div class="food-image">
+                <img src="images/rice and dal.jpg" alt="Rice & Dal">
+
+                <span class="health-badge">🟢 Healthy</span>
+
+                <button class="fav-btn">❤</button>
+            </div>
+
+            <div class="food-content">
+                <div class="food-top">
+                    <h3>Rice & Dal</h3>
+                    <span class="price">₹99</span>
+                </div>
+                <div class="food-meta">
+                    <span>⭐ 4.8</span>
+                    <span>🕒 20 mins</span>
+                    <span>🥗 Nutritious</span>
+                </div>
+                <p>
+                    Simple, wholesome comfort food rich in protein and nutrition.
+                </p>
+                <div class="food-bottom">
+                    <div class="chef-name">
+                        👩‍🍳 Priya's Kitchen
+                    </div>
+<!-- Rice & Dal -->
+
+<button
+    class="add-btn"
+    data-name="Rice & Dal"
+    data-price="99"
+    data-image="images/rice and dal.jpg">
+    + Add
+</button>                </div>
+            </div>
+        </div>
+<!-- CARD 2 -->
+        <div class="food-card">
+            <div class="food-image">
+                <img src="images/paneerthali.jpg" alt="Paneer Thali">
+                <span class="health-badge">🟢 Healthy</span>
+                <button class="fav-btn">❤</button>
+            </div>
+            <div class="food-content">
+                <div class="food-top">
+                    <h3>Paneer Thali</h3>
+                    <span class="price">₹149</span>
+                </div>
+                <div class="food-meta">
+                    <span>⭐ 4.9</span>
+                    <span>🕒 25 mins</span>
+                    <span>🔥 Bestseller</span>
+                </div>
+                <p>
+                    Homemade paneer curry, rice, chapati and fresh salad.
+                </p>
+                <div class="food-bottom">
+                    <div class="chef-name">
+                        👩‍🍳 Alex's Kitchen
+                    </div>
+<button
+    class="add-btn"
+    data-name="Paneer Thali"
+    data-price="149"
+    data-image="images/paneerthali.jpg">
+    + Add
+</button>                </div>
+            </div>
+        </div>
+<!-- --------CARD 3------- -->
+
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/dumbiryani.jpg" alt="Dum Biryani">
+
+        <span class="health-badge">🔴 Indulgent</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Dum Biryani</h3>
+            <span class="price">₹249</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 35 mins</span>
+            <span>🔥 Bestseller</span>
+        </div>
+
+        <p>
+            Aromatic basmati rice layered with tender chicken and rich spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Ahmed's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Dum Biryani"
+    data-price="249"
+    data-image="images/dumbiryani.jpg">
+    + Add
+</button>        </div>
+    </div>
+
+</div>
+
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/grilledchicken.jpg" alt="Grilled Chicken">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Grilled Chicken</h3>
+            <span class="price">₹229</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 25 mins</span>
+            <span>💪 High Protein</span>
+        </div>
+
+        <p>
+            Juicy grilled chicken seasoned with herbs and healthy spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Daniel's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Grilled Chicken"
+    data-price="229"
+    data-image="images/grilledchicken.jpg">
+    + Add
+</button>        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/masalachai.jpg" alt="Masala Chai">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Masala Chai</h3>
+            <span class="price">₹39</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 5 mins</span>
+            <span>☕ Indian Favorite</span>
+        </div>
+
+        <p>
+            Traditional Indian tea brewed with milk, ginger and aromatic spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Chai Corner Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Masala Chai"
+    data-price="39"
+    data-image="images/masalachai.jpg">
+    + Add
+</button>    </div>
+
+</div>
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/chicken shawarma.jpg" alt="Chicken Shawarma">
+
+        <span class="health-badge">🔴 Indulgent</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Chicken Shawarma</h3>
+            <span class="price">₹179</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 20 mins</span>
+            <span>🔥 Most Ordered</span>
+        </div>
+
+        <p>
+            Juicy grilled chicken wrapped with fresh veggies and garlic sauce.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Arabian Delights
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Chicken Shawarma"
+    data-price="179"
+    data-image="images/chicken shawarma.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/greeksalad.jpg" alt="Greek Salad">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Greek Salad</h3>
+            <span class="price">₹149</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 10 mins</span>
+            <span>🥬 Low Calorie</span>
+        </div>
+
+        <p>
+            Crisp vegetables, olives and feta cheese tossed together.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Maria's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Greek Salad"
+    data-price="149"
+    data-image="images/greeksalad.jpg">
+    + Add
+</button>
+
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/butter-chicken.jpg" alt="Butter Chicken">
+
+        <span class="health-badge">🔴 Indulgent</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Butter Chicken</h3>
+            <span class="price">₹259</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 30 mins</span>
+            <span>🔥 Customer Favorite</span>
+        </div>
+
+        <p>
+            Creamy tomato-based curry with tender chicken pieces.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Arjun's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Butter Chicken"
+    data-price="259"
+    data-image="images/butter-chicken.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/oats.jpg" alt="Oats Bowl">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Oats Bowl</h3>
+            <span class="price">₹119</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.7</span>
+            <span>🕒 10 mins</span>
+            <span>💚 Fiber Rich</span>
+        </div>
+
+        <p>
+            Healthy oats topped with fruits, nuts and seeds.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Nutri Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Oats Bowl"
+    data-price="119"
+    data-image="images/oats.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/baked-garlic-naan.jpg" alt="Baked Garlic Naan">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Baked Garlic Naan</h3>
+            <span class="price">₹79</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.7</span>
+            <span>🕒 15 mins</span>
+            <span>🧄 Freshly Baked</span>
+        </div>
+
+        <p>
+            Soft oven-baked naan topped with garlic, herbs and butter.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Raj's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Baked Garlic Naan"
+    data-price="79"
+    data-image="images/baked-garlic-naan.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/mutton-pulao.jpg" alt="Mutton Pulao">
+
+        <span class="health-badge">🔴 Indulgent</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Mutton Pulao</h3>
+            <span class="price">₹269</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 40 mins</span>
+            <span>🍖 Rich Flavor</span>
+        </div>
+
+        <p>
+            Fragrant rice cooked with succulent mutton and aromatic spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Kareem's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Mutton Pulao"
+    data-price="269"
+    data-image="images/mutton-pulao.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/veg-pulao.jpg" alt="Veg Pulao">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Veg Pulao</h3>
+            <span class="price">₹139</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.7</span>
+            <span>🕒 25 mins</span>
+            <span>🥕 Veg Delight</span>
+        </div>
+
+        <p>
+            Flavorful rice cooked with fresh vegetables and mild spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Lakshmi's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Veg Pulao"
+    data-price="139"
+    data-image="images/veg-pulao.jpg">
+    + Add
+</button>
+
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/mango-juice.jpg" alt="Mango Juice">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Mango Juice</h3>
+            <span class="price">₹89</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 5 mins</span>
+            <span>🥭 Fresh Fruit</span>
+        </div>
+
+        <p>
+            Refreshing juice made from naturally sweet ripe mangoes.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Anita's Kitchen
+            </div>
+
+
+<button
+    class="add-btn"
+    data-name="Mango Juice"
+    data-price="89"
+    data-image="images/mango-juice.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/latte-coffee.jpg" alt="Latte Coffee">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Latte Coffee</h3>
+            <span class="price">₹99</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.7</span>
+            <span>🕒 10 mins</span>
+            <span>☕ Cafe Style</span>
+        </div>
+
+        <p>
+            Smooth espresso blended with creamy steamed milk.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Emma's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Latte Coffee"
+    data-price="99"
+    data-image="images/latte-coffee.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/omelette-veggies.jpg" alt="Omelette with Veggies">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Omelette with Veggies</h3>
+            <span class="price">₹79</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 15 mins</span>
+            <span>💪 Protein Rich</span>
+        </div>
+
+        <p>
+            Fluffy omelette packed with fresh vegetables and herbs.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Sarah's Kitchen
+            </div>
+
+        
+<button
+    class="add-btn"
+    data-name="Omelette with Veggies"
+    data-price="79"
+    data-image="images/omelette-veggies.jpg">
+    + Add
+</button>    
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/aloo-paratha.jpg" alt="Aloo Paratha">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Aloo Paratha</h3>
+            <span class="price">₹89</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 20 mins</span>
+            <span>🥔 Comfort Food</span>
+        </div>
+
+        <p>
+            Stuffed whole wheat flatbread served with curd and pickle.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Kavita's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Aloo Paratha"
+    data-price="89"
+    data-image="images/aloo-paratha.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/mutton-palak.jpg" alt="Mutton Palak">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Mutton Palak</h3>
+            <span class="price">₹279</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 35 mins</span>
+            <span>🌿 Iron Rich</span>
+        </div>
+
+        <p>
+            Tender mutton cooked with fresh spinach and aromatic spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Imran's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Mutton Palak"
+    data-price="279"
+    data-image="images/mutton-palak.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/chocolate-chip-cookies.jpg" alt="Chocolate Chip Cookies">
+
+        <span class="health-badge">🔴 Indulgent</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Chocolate Chip Cookies</h3>
+            <span class="price">₹129</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 15 mins</span>
+            <span>🍫 Sweet Treat</span>
+        </div>
+
+        <p>
+            Freshly baked cookies loaded with rich chocolate chips.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Bella's Bakery
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Chocolate Chip Cookies"
+    data-price="129"
+    data-image="images/chocolate-chip-cookies.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/pav-bhaji.jpg" alt="Pav Bhaji">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Pav Bhaji</h3>
+            <span class="price">₹129</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 20 mins</span>
+            <span>🌶 Street Favorite</span>
+        </div>
+
+        <p>
+            Spiced mashed vegetable gravy served with buttered soft buns.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Mumbai Taste Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Pav Bhaji"
+    data-price="129"
+    data-image="images/pav-bhaji.jpg">
+    + Add
+</button>
+
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/idli.jpg" alt="Idli">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Idli</h3>
+            <span class="price">₹39</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 15 mins</span>
+            <span>🌾 Light Meal</span>
+        </div>
+
+        <p>
+            Soft steamed rice cakes served with chutney and sambar.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Lakshmi's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Idli"
+    data-price="39"
+    data-image="images/idli.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/dosa.jpg" alt="Dosa">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Dosa</h3>
+            <span class="price">₹45</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.9</span>
+            <span>🕒 20 mins</span>
+            <span>🔥 South Indian Favorite</span>
+        </div>
+
+        <p>
+            Crispy golden masala dosa served with chutneys and sambar.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Lakshmi's Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Dosa"
+    data-price="45"
+    data-image="images/dosa.jpg">
+    + Add
+</button>
+
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/vada.jpg" alt="Vada">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Vada</h3>
+            <span class="price">₹39</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.7</span>
+            <span>🕒 15 mins</span>
+            <span>☕ Tea Time</span>
+        </div>
+
+        <p>
+            Crispy fried lentil doughnuts served with chutney.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 South Spice Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Vada"
+    data-price="39"
+    data-image="images/vada.jpg">
+    + Add
+</button>
+
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/mysore-bonda.jpg" alt="Mysore Bonda">
+
+        <span class="health-badge">🟡 Moderate</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Mysore Bonda</h3>
+            <span class="price">₹39</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 15 mins</span>
+            <span>☕ Evening Snack</span>
+        </div>
+
+        <p>
+            Crispy outside, fluffy inside snack served with chutney.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Andhra Flavors
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Mysore Bonda"
+    data-price="39"
+    data-image="images/mysore-bonda.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+<div class="food-card">
+
+    <div class="food-image">
+        <img src="images/khichdi.jpg" alt="Khichdi">
+
+        <span class="health-badge">🟢 Healthy</span>
+
+        <button class="fav-btn">❤</button>
+    </div>
+
+    <div class="food-content">
+        <div class="food-top">
+            <h3>Khichdi</h3>
+            <span class="price">₹109</span>
+        </div>
+
+        <div class="food-meta">
+            <span>⭐ 4.8</span>
+            <span>🕒 20 mins</span>
+            <span>🌿 Easy Digest</span>
+        </div>
+
+        <p>
+            Nutritious rice and lentils cooked with mild spices.
+        </p>
+
+        <div class="food-bottom">
+            <div class="chef-name">
+                👩‍🍳 Healthy Bowl Kitchen
+            </div>
+
+<button
+    class="add-btn"
+    data-name="Khichdi"
+    data-price="109"
+    data-image="images/khichdi.jpg">
+    + Add
+</button>
+        </div>
+    </div>
+
+</div>
+
+
+
+    </div>
+</section>
+
+<section class="delivery-offers">
+
+    <div class="offer-card">
+
+        <div class="offer-icon">
+            🚚
+        </div>
+
+        <div class="offer-content">
+
+            <h3>
+                Free Delivery on Orders Above ₹300
+            </h3>
+
+            <p>
+                Enjoy free doorstep delivery when your
+                total order value exceeds ₹300.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="offer-card">
+
+        <div class="offer-icon">
+            🎉
+        </div>
+
+        <div class="offer-content">
+
+            <h3>
+                Zero Platform Fee Above ₹500
+            </h3>
+
+            <p>
+                Save even more! Orders above ₹500
+                get free delivery and zero platform charges.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- ================SUBSCRIPTION PLANS======================= -->
+<!-- =========================
+     SUBSCRIPTION PLANS
+========================= -->
+
+<section id="plans" class="subscription-section">
+
+    <div class="section-header">
+        <span class="section-badge">Subscription Plans</span>
+
+        <h2>Fresh Homemade Meals, Every Day</h2>
+
+        <p>
+            Save more and enjoy healthy homemade food with flexible meal plans
+            designed for students, professionals, families and fitness enthusiasts.
+        </p>
+    </div>
+
+    <div class="plans-grid">
+
+        <!-- Student Plan -->
+
+        <div class="plan-card">
+
+            <div class="plan-icon">🎓</div>
+
+            <h3>Student Saver</h3>
+
+            <div class="plan-price">
+                ₹1,999
+            <br>
+                <span>   / Month</span>
+            </div>
+
+            <div class="plan-save">
+                Save ₹600/month
+            </div>
+
+            <ul>
+                <li>✓ Lunch or Dinner Daily</li>
+                <li>✓ 30 Meals Per Month</li>
+                <li>✓ Free Delivery</li>
+                <li>✓ Weekly Menu Rotation</li>
+                <li>✓ Healthy Homemade Food</li>
+            </ul>
+
+            <button class="plan-btn" onclick="window.location.href='subscription.html?plan=student-plan'">
+                Choose Plan
+            </button>
+
+        </div>
+
+        <!-- Office Plan -->
+
+        <div class="plan-card popular">
+
+            <div class="popular-badge">
+                🔥 Most Popular
+            </div>
+
+            <div class="plan-icon">💼</div>
+
+            <h3>Office Essential</h3>
+
+            <div class="plan-price">
+                ₹3,499
+                <span>/ Month</span>
+            </div>
+
+            <div class="plan-save">
+                Save ₹1,200/month
+            </div>
+
+            <ul>
+                <li>✓ Lunch + Dinner Daily</li>
+                <li>✓ 60 Meals Per Month</li>
+                <li>✓ Priority Delivery</li>
+                <li>✓ Multiple Cuisine Options</li>
+                <li>✓ Weekend Special Meals</li>
+                <li>✓ Dedicated Support</li>
+            </ul>
+
+<button
+class="plan-btn"
+onclick="window.location.href='subscription.html?plan=office-plan'">
+
+Choose Plan
+
+</button>
+        </div>
+
+        <!-- Family Plan -->
+
+        <div class="plan-card">
+
+            <div class="plan-icon">👨‍👩‍👧‍👦</div>
+
+            <h3>Family Feast</h3>
+
+            <div class="plan-price">
+                ₹6,999
+                <span>/ Month</span>
+            </div>
+
+            <div class="plan-save">
+                Save ₹2,500/month
+            </div>
+
+            <ul>
+                <li>✓ Meals for 4 Members</li>
+                <li>✓ Lunch + Dinner</li>
+                <li>✓ Family-Sized Portions</li>
+                <li>✓ Weekly Special Menu</li>
+                <li>✓ Festival Specials</li>
+                <li>✓ Free Delivery</li>
+            </ul>
+
+<button
+class="plan-btn"
+onclick="window.location.href='subscription.html?plan=family-plan'">
+
+Choose Plan
+
+</button>
+        </div>
+
+        <!-- Premium Plan -->
+
+        <div class="plan-card">
+
+            <div class="plan-icon">🌟</div>
+
+            <h3>Premium Wellness</h3>
+
+            <div class="plan-price">
+                ₹8,999
+                <span>/ Month</span>
+            </div>
+
+            <div class="plan-save">
+                Save ₹3,500/month
+            </div>
+
+            <ul>
+                <li>✓ Breakfast + Lunch + Dinner</li>
+                <li>✓ 90 Meals Per Month</li>
+                <li>✓ Customized Diet Plans</li>
+                <li>✓ Nutrition Tracking</li>
+                <li>✓ High Protein Options</li>
+                <li>✓ Premium Chef Support</li>
+            </ul>
+
+<button
+class="plan-btn"
+onclick="window.location.href='subscription.html?plan=premium-plan'">
+
+Choose Plan
+
+</button>
+        </div>
+
+    </div>
+
+    <p class="subscription-note">
+        🍱 Trusted by 10,000+ food lovers enjoying fresh homemade meals every month.
+    </p>
+
+</section>
+
+<div class="subscription-actions">
+
+    <a
+    href="my-subscription.html"
+    class="my-sub-btn">
+
+        🍱 View My Subscriptions
+
+    </a>
+
+</div>
+
+<!-- =========================
+     WHY CHOOSE HOME FEAST
+========================= -->
+
+<section class="why-us">
+
+    <div class="section-header">
+        <span class="section-badge">Why Choose Home Feast</span>
+
+        <h2>More Than Food, It's Homemade Care</h2>
+
+        <p>
+            Experience the perfect blend of taste, nutrition and trust with meals
+            prepared by passionate home chefs and delivered fresh to your doorstep.
+        </p>
+    </div>
+
+    <div class="why-grid">
+
+        <!-- Card 1 -->
+
+        <div class="why-card">
+
+            <div class="why-image">
+                <img src="images/home-food.jpg" alt="Homemade Food">
+            </div>
+
+            <h3>Authentic Homemade Food</h3>
+
+            <p>
+                Freshly cooked meals prepared with traditional recipes,
+                quality ingredients and the warmth of home.
+            </p>
+
+        </div>
+
+        <!-- Card 2 -->
+
+        <div class="why-card">
+
+            <div class="why-image">
+                <img src="images/home-chef.jpg" alt="Verified Chef">
+            </div>
+
+            <h3>Verified Home Chefs</h3>
+
+            <p>
+                Every chef is carefully verified to ensure hygiene,
+                food quality and customer satisfaction.
+            </p>
+
+        </div>
+
+        <!-- Card 3 -->
+
+        <div class="why-card">
+
+            <div class="why-image">
+                <img src="images/healthy-food.jpg" alt="Healthy Food">
+            </div>
+
+            <h3>Healthy & Nutritious Meals</h3>
+
+            <p>
+                Enjoy balanced meals prepared with fresh ingredients,
+                less oil and more nutrition.
+            </p>
+
+        </div>
+
+        <!-- Card 4 -->
+
+        <div class="why-card">
+
+            <div class="why-image">
+                <img src="images/fast-delivery.jpg" alt="Delivery">
+            </div>
+
+            <h3>Fast Local Delivery</h3>
+
+            <p>
+                Get your favorite homemade meals delivered fresh and
+                quickly from nearby home chefs.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section class="how-it-works">
+
+    <div class="section-header">
+        <span class="section-badge">How It Works</span>
+
+        <h2>Enjoy Homemade Food In 4 Easy Steps</h2>
+
+        <p>
+            Ordering delicious homemade meals has never been easier.
+            Follow these simple steps and enjoy fresh food delivered to your doorstep.
+        </p>
+    </div>
+
+    <div class="steps-container">
+
+        <!-- Step 1 -->
+
+        <div class="step-card">
+
+            <div class="step-image">
+                <img src="images/browse-meals.jpg" alt="Browse Meals">
+            </div>
+
+            <div class="step-number">01</div>
+
+            <h3>Browse Meals</h3>
+
+            <p>
+                Explore homemade dishes, categories and trusted home chefs near you.
+            </p>
+
+        </div>
+
+        <!-- Arrow -->
+
+        <div class="step-arrow">➜</div>
+
+        <!-- Step 2 -->
+
+        <div class="step-card">
+
+            <div class="step-image">
+                <img src="images/place-order.jpg" alt="Place Order">
+            </div>
+
+            <div class="step-number">02</div>
+
+            <h3>Place Order</h3>
+
+            <p>
+                Select your favorite meals, add them to cart and checkout securely.
+            </p>
+
+        </div>
+
+        <!-- Arrow -->
+
+        <div class="step-arrow">➜</div>
+
+        <!-- Step 3 -->
+
+        <div class="step-card">
+
+            <div class="step-image">
+                <img src="images/chef-cooking.jpg" alt="Chef Preparing">
+            </div>
+
+            <div class="step-number">03</div>
+
+            <h3>Chef Prepares</h3>
+
+            <p>
+                Verified home chefs freshly prepare your meals with quality ingredients.
+            </p>
+
+        </div>
+
+        <!-- Arrow -->
+
+        <div class="step-arrow">➜</div>
+
+        <!-- Step 4 -->
+
+        <div class="step-card">
+
+            <div class="step-image">
+                <img src="images/delivery.jpg" alt="Delivery">
+            </div>
+
+            <div class="step-number">04</div>
+
+            <h3>Fresh Delivery</h3>
+
+            <p>
+                Your homemade meal arrives hot, fresh and ready to enjoy.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+     CUSTOMER TESTIMONIALS
+========================= -->
+
+<section class="testimonials">
+
+    <div class="section-header">
+        <span class="section-badge">Customer Reviews</span>
+
+        <h2>What Our Customers Say</h2>
+
+        <p>
+            Thousands of food lovers trust Home Feast for fresh, delicious and
+            homemade meals delivered every day.
+        </p>
+    </div>
+
+    <div class="testimonial-grid">
+
+        <!-- Review 1 -->
+
+        <div class="testimonial-card">
+
+            <div class="testimonial-top">
+                <img src="images/customer1.jpg" alt="Customer">
+
+                <div>
+                    <h3>Mohd Azlan </h3>
+                    <span>Software Engineer</span>
+                </div>
+            </div>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+ <div class="review-food">
+        <img src="images/review1.jpg" alt="review 1">
+    </div>
+            <p>
+                "The food tastes exactly like home. The subscription plan has
+                saved me so much time and effort after work."
+            </p>
+
+        </div>
+
+        <!-- Review 2 -->
+
+        <div class="testimonial-card">
+
+            <div class="testimonial-top">
+                <img src="images/customer2.jpg" alt="Customer">
+
+                <div>
+                    <h3>Rahul Verma</h3>
+                    <span>College Student</span>
+                </div>
+            </div>
+
+            <div class="rating">
+                ⭐⭐⭐⭐
+            </div>
+ <div class="review-food">
+        <img src="images/review 2.jpg" alt="review 2">
+    </div>
+            <p>
+                "Affordable meals, great taste and reliable delivery. Perfect
+                for students living away from home."
+            </p>
+
+        </div>
+
+        <!-- Review 3 -->
+
+        <div class="testimonial-card">
+
+            <div class="testimonial-top">
+                <img src="images/customer3.jpg" alt="Customer">
+
+                <div>
+                    <h3>Ananya Reddy</h3>
+                    <span>Fitness Enthusiast</span>
+                </div>
+            </div>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+ <div class="review-food">
+        <img src="images/review3.jpg" alt="review 3">
+    </div>
+            <p>
+                "I love the healthy meal options. Fresh ingredients and proper
+                nutrition make Home Feast my first choice."
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="trust-stats">
+
+    <div class="stat-box">
+        <h3>10K+</h3>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>500+</h3>
+        <p>Verified Home Chefs</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>50K+</h3>
+        <p>Meals Delivered</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>4.9★</h3>
+        <p>Average Rating</p>
+    </div>
+
+</section>
+<section class="chef-cta">
+
+    <div class="chef-cta-content">
+
+        <div class="chef-text">
+
+            <span class="cta-badge">
+                👩‍🍳 Join Home Feast
+            </span>
+
+            <h2>
+                Turn Your Cooking Passion Into Income
+            </h2>
+
+            <p>
+                Share your homemade recipes with thousands of food lovers,
+                grow your customer base, and earn from the comfort of your home.
+            </p>
+
+            <div class="cta-features">
+
+                <span>✅ Flexible Working Hours</span>
+                <span>✅ Reach More Customers</span>
+                <span>✅ Secure Payments</span>
+                <span>✅ Grow Your Food Business</span>
+
+            </div>
+
+            <button class="chef-cta-btn">
+                Start Earning Today
+            </button>
+
+        </div>
+
+        <div class="chef-image">
+            <img src="images/home-chef-banner.jpg" alt="Home Chef">
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-col">
+
+            <h2 class="footer-logo">
+                🍱 Home Feast
+            </h2>
+
+            <p>
+                Bringing homemade happiness to every meal. Discover fresh,
+                healthy and delicious food prepared by trusted home chefs.
+            </p>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#specials">Today's Specials</a></li>
+                <li><a href="subscription.html">Subscription Plans</a></li>
+                <li><a href="my-subscription.html">My Subscription</a></li>
+            </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h3>Company</h3>
+
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Become a Chef</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h3>Contact</h3>
+
+            <ul>
+                <li>📧 support@homefeast.com</li>
+                <li>📞 +91 98765 43210</li>
+                <li>📍 Hyderabad, India</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 Home Feast. All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

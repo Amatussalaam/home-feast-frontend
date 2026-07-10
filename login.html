@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Home Feast</title>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#F7FFF9;
+}
+
+.login-page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+/* LEFT */
+
+.login-left{
+
+    background:url(images/login-bg.jpeg);
+
+    background-size:cover;
+    background-position:center;
+
+}
+
+.overlay{
+
+    width:100%;
+    height:100%;
+
+    background:rgba(49, 51, 50, 0.8);
+
+    display:flex;
+    align-items:center;
+
+    padding:80px;
+}
+
+.brand-content{
+
+    color:white;
+
+}
+
+.brand-content h1{
+
+    font-size:50px;
+    margin-bottom:20px;
+
+}
+
+.brand-content h2{
+
+    font-size:42px;
+    margin-bottom:20px;
+
+}
+
+.brand-content p{
+
+    line-height:1.8;
+    margin-bottom:40px;
+
+}
+
+.features{
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+}
+
+.features div{
+
+    display:flex;
+    gap:15px;
+
+}
+
+.features i{
+
+    color:#A7F3D0;
+
+}
+
+/* RIGHT */
+
+.login-right{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.login-card{
+
+    background:white;
+
+    width:100%;
+    max-width:450px;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+
+}
+
+.back-btn{
+
+    text-decoration:none;
+    color:#15803D;
+    font-weight:600;
+
+}
+
+.login-card h2{
+
+    margin-top:25px;
+    font-size:36px;
+
+}
+
+.subtitle{
+
+    color:#6B7280;
+
+    margin:15px 0 35px;
+
+}
+
+/* FORM */
+
+.input-group{
+
+    margin-bottom:25px;
+
+}
+
+.input-group label{
+
+    display:block;
+    margin-bottom:10px;
+
+    font-weight:600;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:2px solid #E5E7EB;
+
+    border-radius:15px;
+
+    outline:none;
+
+}
+
+.input-group input:focus{
+
+    border-color:#22C55E;
+
+}
+
+.password-box{
+
+    position:relative;
+
+}
+
+.password-box i{
+
+    position:absolute;
+
+    right:20px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+}
+
+/* OPTIONS */
+
+.login-options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:30px;
+
+    font-size:14px;
+
+}
+
+.login-options a{
+
+    color:#22C55E;
+
+    text-decoration:none;
+
+}
+
+/* BUTTON */
+
+.login-btn{
+
+    width:100%;
+
+    border:none;
+
+    background:#22C55E;
+
+    color:white;
+
+    padding:16px;
+
+    border-radius:15px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    background:#15803D;
+
+    transform:translateY(-3px);
+
+}
+
+/* DIVIDER */
+
+.divider{
+
+    text-align:center;
+
+    margin:30px 0;
+
+    color:#6B7280;
+
+}
+
+.google-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    background:white;
+
+    border:2px solid #E5E7EB;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:15px;
+
+    cursor:pointer;
+
+}
+
+.google-btn img{
+
+    width:22px;
+
+}
+
+.signup-text{
+
+    text-align:center;
+
+    margin-top:30px;
+
+}
+
+.signup-text a{
+
+    color:#22C55E;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+.forgot-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,0.5);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+.forgot-box{
+
+    background:white;
+
+    width:400px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    position:relative;
+
+}
+
+.forgot-box h2{
+
+    margin-bottom:20px;
+
+}
+
+.forgot-box input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:15px;
+
+    border:2px solid #E5E7EB;
+
+    border-radius:12px;
+
+}
+
+.forgot-box button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    background:#69d390;
+
+    color:white;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+}
+
+#closeForgot{
+
+    position:absolute;
+
+    right:20px;
+
+    top:15px;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+}
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.login-page{
+
+grid-template-columns:1fr;
+
+}
+
+.login-left{
+
+display:none;
+
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<section class="login-page">
+
+    <!-- LEFT SIDE -->
+
+    <div class="login-left">
+
+        <div class="overlay">
+
+            <div class="brand-content">
+
+                <h1>🍱 Home Feast</h1>
+
+                <h2>
+                    Homemade Happiness,
+                    Delivered Fresh Daily
+                </h2>
+
+                <p>
+                    Discover authentic home-cooked meals
+                    prepared with love by verified local chefs.
+                </p>
+
+                <div class="features">
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Healthy Homemade Food
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Verified Home Chefs
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Fast Local Delivery
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="login-right">
+
+        <div class="login-card">
+
+            <a href="index.html" class="back-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back To Home
+
+            </a>
+
+            <h2>Welcome Back 👋</h2>
+
+            <p class="subtitle">
+
+                Login to continue enjoying
+                your favorite homemade meals.
+
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Enter password"
+                            required>
+
+                        <i
+                            class="fa-solid fa-eye"
+                            id="togglePassword">
+                        </i>
+
+                    </div>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label>
+
+                        <input id="remember"
+                               type="checkbox">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button
+    class="login-btn"
+    type="submit"
+    onclick="alert('Button clicked')">
+
+    Login
+
+</button>
+
+            </form>
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+<div class="forgot-modal" id="forgotModal">
+
+    <div class="forgot-box">
+
+        <span id="closeForgot">✖</span>
+
+        <h2>Reset Password</h2>
+
+        <input
+            type="text"
+            id="resetEmail"
+            placeholder="Enter Email or Phone Number"
+        >
+
+        <button id="verifyUser">
+            Verify
+        </button>
+
+        <div
+            id="resetSection"
+            style="display:none;"
+        >
+
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="New Password"
+            >
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+            >
+
+            <button id="resetPasswordBtn">
+                Reset Password
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+            <button class="google-btn">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
+
+                Continue With Google
+
+            </button>
+
+            <p class="signup-text">
+
+                Don't have an account?
+
+                <a href="signup.html">
+                    Sign Up
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+console.log("LOGIN JS LOADED");
+
+/* =========================
+   PASSWORD TOGGLE
+========================= */
+
+const passwordInput =
+document.getElementById("password");
+
+const togglePassword =
+document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click",()=>{
+
+    if(passwordInput.type==="password"){
+
+        passwordInput.type="text";
+
+        togglePassword.classList.remove("fa-eye");
+        togglePassword.classList.add("fa-eye-slash");
+
+    }
+
+    else{
+
+        passwordInput.type="password";
+
+        togglePassword.classList.remove("fa-eye-slash");
+        togglePassword.classList.add("fa-eye");
+
+    }
+
+});
+
+
+/* =========================
+   LOGIN FORM
+========================= */
+
+const loginForm =
+document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+
+    const email =
+    document.getElementById("email").value.trim();
+
+    const password =
+    document.getElementById("password").value.trim();
+
+    const remember =
+    document.getElementById("remember").checked;
+
+
+try{
+
+    const response = await fetch(
+
+        "http://localhost:5000/api/auth/login",
+
+        {
+
+            method:"POST",
+
+            headers:{
+
+                "Content-Type":"application/json"
+
+            },
+
+            body:JSON.stringify({
+
+                email,
+                password
+
+            })
+
+        }
+
+    );
+
+    const data = await response.json();
+
+    if(!response.ok){
+
+        alert(data.message);
+
+        return;
+
+    }
+
+    localStorage.setItem(
+
+        "token",
+
+        data.token
+
+    );
+
+    localStorage.setItem(
+
+        "currentUser",
+
+        JSON.stringify(data.user)
+
+    );
+
+}
+catch(error){
+
+    console.log(error);
+
+    alert("Server Error");
+
+    return;
+
+}
+    if(remember){
+
+        localStorage.setItem(
+            "homefeastEmail",
+            email
+        );
+
+    }
+
+    else{
+
+        localStorage.removeItem(
+            "homefeastEmail"
+        );
+
+    }
+
+    alert(
+        "🎉 Login Successful!"
+    );
+
+    window.location.href =
+    "index.html";
+
+});
+
+
+/* =========================
+   AUTO FILL EMAIL
+========================= */
+
+window.onload=()=>{
+
+    const savedEmail=
+    localStorage.getItem(
+        "homefeastEmail"
+    );
+
+    if(savedEmail){
+
+        document
+        .getElementById("email")
+        .value=savedEmail;
+
+        document
+        .getElementById("remember")
+        .checked=true;
+
+    }
+
+};
+
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+const forgotBtn =
+document.getElementById("forgotPassword");
+
+const forgotModal =
+document.getElementById("forgotModal");
+
+const closeForgot =
+document.getElementById("closeForgot");
+
+forgotBtn.addEventListener("click",(e)=>{
+
+    e.preventDefault();
+
+    forgotModal.style.display=
+    "flex";
+
+});
+
+
+closeForgot.addEventListener("click",()=>{
+
+    forgotModal.style.display=
+    "none";
+
+});
+
+
+document
+.getElementById("verifyUser")
+.addEventListener("click",()=>{
+
+    const value=
+    document
+    .getElementById("resetEmail")
+    .value
+    .trim();
+
+    const user=
+    JSON.parse(
+        localStorage.getItem(
+            "homeFeastUser"
+        )
+    );
+
+    if(
+        user &&
+        (
+            user.email===value ||
+            user.phone===value
+        )
+    ){
+
+        document
+        .getElementById(
+            "resetSection"
+        )
+        .style.display=
+        "block";
+
+    }
+
+    else{
+
+        alert(
+            "User not found!"
+        );
+
+    }
+
+});
+
+
+document
+.getElementById(
+    "resetPasswordBtn"
+)
+.addEventListener("click",()=>{
+
+    const newPass=
+    document
+    .getElementById(
+        "newPassword"
+    )
+    .value
+    .trim();
+
+    const confirmPass=
+    document
+    .getElementById(
+        "confirmPassword"
+    )
+    .value
+    .trim();
+
+    if(newPass.length<6){
+
+        alert(
+            "Password must contain at least 6 characters."
+        );
+
+        return;
+
+    }
+
+    if(newPass!==confirmPass){
+
+        alert(
+            "Passwords do not match!"
+        );
+
+        return;
+
+    }
+
+    const user=
+    JSON.parse(
+        localStorage.getItem(
+            "homeFeastUser"
+        )
+    );
+
+    user.password=
+    newPass;
+
+    localStorage.setItem(
+
+        "homeFeastUser",
+
+        JSON.stringify(user)
+
+    );
+
+    alert(
+        "Password Updated Successfully!"
+    );
+
+    forgotModal.style.display=
+    "none";
+
+});
+
+
+/* =========================
+   GOOGLE LOGIN
+========================= */
+
+document
+.querySelector(".google-btn")
+.addEventListener("click",()=>{
+
+    alert(
+        "Google Login will be added in backend version."
+    );
+
+});
+
+</script>
+</body>
+</html>

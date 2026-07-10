@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Subscribe | Home Feast
+
+</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+    /* ==========================
+GLOBAL
+========================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+    background:#F6FBF6;
+    color:#12271B;
+
+}
+
+/* ==========================
+NAVBAR
+========================== */
+
+.navbar{
+
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    box-shadow:0 2px 20px rgba(0,0,0,.05);
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+}
+
+.logo{
+
+    font-size:28px;
+    font-weight:700;
+    color:#15803D;
+
+}
+
+.logo i{
+
+    margin-right:10px;
+
+}
+
+.nav-links{
+
+    display:flex;
+    gap:25px;
+
+}
+
+.nav-links a{
+
+    text-decoration:none;
+    color:#12271B;
+    font-weight:500;
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:#22C55E;
+
+}
+
+/* ==========================
+HERO
+========================== */
+
+.hero{
+
+    background:linear-gradient(
+        135deg,
+        #15803D,
+        #22C55E
+    );
+
+    color:white;
+    text-align:center;
+    padding:100px 8%;
+
+}
+
+.hero span{
+
+    display:inline-block;
+    background:rgba(255,255,255,.2);
+    padding:10px 25px;
+    border-radius:50px;
+    margin-bottom:20px;
+    font-weight:600;
+
+}
+
+.hero h1{
+
+    font-size:55px;
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+    font-size:18px;
+
+}
+
+/* ==========================
+FORM SECTION
+========================== */
+
+.form-section{
+
+    padding:90px 8%;
+    display:flex;
+    justify-content:center;
+
+}
+
+.form-box{
+
+    background:white;
+    width:100%;
+    max-width:750px;
+    padding:50px;
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,.08);
+
+}
+
+.form-box h2{
+
+    text-align:center;
+    margin-bottom:40px;
+    color:#15803D;
+    font-size:32px;
+
+}
+
+.input-group{
+
+    margin-bottom:25px;
+
+}
+
+.input-group label{
+
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+    color:#12271B;
+
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+
+    width:100%;
+    padding:16px;
+    border:2px solid #E5E7EB;
+    border-radius:15px;
+    outline:none;
+    font-size:15px;
+    transition:.3s;
+
+}
+
+.input-group textarea{
+
+    min-height:120px;
+    resize:vertical;
+
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+
+    border-color:#22C55E;
+
+}
+
+#selectedPlan,
+#price{
+
+    background:#DCFCE7;
+    color:#15803D;
+    font-weight:600;
+
+}
+/* ==========================
+MEMBER SELECTOR
+========================== */
+
+.member-box{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+}
+
+.member-box button{
+
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:12px;
+    background:#22C55E;
+    color:white;
+    font-size:24px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.member-box button:hover{
+
+    background:#15803D;
+    transform:scale(1.05);
+
+}
+
+.member-box input{
+
+    text-align:center;
+    font-size:18px;
+    font-weight:600;
+
+}
+
+
+/* ==========================
+SUMMARY BOX
+========================== */
+
+.summary-box{
+
+    margin:30px 0;
+    padding:25px;
+    background:#F0FDF4;
+    border:2px solid #BBF7D0;
+    border-radius:20px;
+
+}
+
+.summary-box h3{
+
+    color:#15803D;
+    margin-bottom:20px;
+    text-align:center;
+
+}
+
+.summary-row{
+
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    font-size:16px;
+
+}
+
+.summary-row.total{
+
+    margin-top:20px;
+    padding-top:20px;
+    border-top:2px dashed #BBF7D0;
+    font-size:20px;
+    font-weight:700;
+    color:#15803D;
+
+}
+
+
+/* ==========================
+BUTTON
+========================== */
+
+.submit-btn{
+
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:#22C55E;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.submit-btn:hover{
+
+    background:#15803D;
+    transform:translateY(-3px);
+
+}
+
+
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+
+    background:#12271B;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    margin-top:80px;
+
+}
+
+footer h2{
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    opacity:.8;
+    max-width:500px;
+    margin:auto;
+
+}
+
+.footer-links{
+
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:30px 0;
+    flex-wrap:wrap;
+
+}
+
+.footer-links a{
+
+    color:white;
+    text-decoration:none;
+    opacity:.8;
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    opacity:1;
+    color:#22C55E;
+
+}
+
+.copyright{
+
+    margin-top:25px;
+    font-size:14px;
+    opacity:.6;
+
+}
+.refund-text{
+
+    margin-top:15px;
+
+    color:#15803D;
+
+    background:#DCFCE7;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+        gap:20px;
+
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+        justify-content:center;
+
+    }
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+    .form-box{
+
+        padding:30px;
+
+    }
+
+    .member-box{
+
+        gap:10px;
+
+    }
+
+    .member-box button{
+
+        width:45px;
+        height:45px;
+
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-bowl-food"></i>
+
+        Home Feast
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="subscription.html">
+            Plans
+        </a>
+
+        <a href="browse-cook.html">
+            Browse Cooks
+        </a>
+
+        <a href="cart.html">
+            Cart
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <span>
+
+        🍱 Subscription Checkout
+
+    </span>
+
+    <h1>
+
+        Complete Your Subscription
+
+    </h1>
+
+    <p>
+
+        Fill in your details and enjoy
+        fresh homemade meals every day
+        prepared with love by local chefs.
+
+    </p>
+
+</section>
+
+
+<!-- FORM SECTION -->
+
+<section class="form-section">
+
+<div class="form-box">
+
+<h2>
+
+Subscription Details
+
+</h2>
+
+<form id="subscriptionForm">
+
+
+<!-- SELECTED PLAN -->
+
+<div class="input-group">
+
+<label>
+
+Selected Plan
+
+</label>
+
+<input
+type="text"
+id="selectedPlan"
+readonly>
+
+</div>
+
+
+<!-- FULL NAME -->
+
+<div class="input-group">
+
+<label>
+
+Full Name
+
+</label>
+
+<input
+type="text"
+id="name"
+required>
+
+</div>
+
+
+<!-- PHONE -->
+
+<div class="input-group">
+
+<label>
+
+Phone Number
+
+</label>
+
+<input
+type="tel"
+id="phone"
+required>
+
+</div>
+
+
+<!-- ADDRESS -->
+
+<div class="input-group">
+
+<label>
+
+Delivery Address
+
+</label>
+
+<textarea
+id="address"
+required>
+
+</textarea>
+
+</div>
+
+<!-- MEMBERS -->
+
+<div class="input-group">
+
+    <label>
+
+        Number of Members
+
+    </label>
+
+    <div class="member-box">
+
+        <button
+        type="button"
+        id="minusBtn">
+
+            -
+
+        </button>
+
+        <input
+        type="number"
+        id="members"
+        value="1"
+        min="1"
+        readonly>
+
+        <button
+        type="button"
+        id="plusBtn">
+
+            +
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MONTHLY PRICE -->
+
+<div class="input-group">
+
+    <label>
+
+        Monthly Price
+
+    </label>
+
+    <input
+    type="text"
+    id="price"
+    readonly>
+
+</div>
+
+
+<!-- MEAL TYPE -->
+
+<div class="input-group">
+
+    <label>
+
+        Meal Preference
+
+    </label>
+
+    <select id="mealType">
+
+        <option value="Veg">
+
+            Veg
+
+        </option>
+
+        <option value="Non-Veg">
+
+            Non-Veg
+
+        </option>
+
+    </select>
+
+</div>
+
+
+<!-- DELIVERY TIME -->
+
+<div class="input-group">
+
+    <label>
+
+        Preferred Delivery Time
+
+    </label>
+
+    <select id="deliveryTime">
+
+        <option value="Breakfast">
+
+            Breakfast
+
+        </option>
+
+        <option value="Lunch">
+
+            Lunch
+
+        </option>
+
+        <option value="Dinner">
+
+            Dinner
+
+        </option>
+
+    </select>
+
+</div>
+
+
+<!-- SPECIAL INSTRUCTIONS -->
+
+<div class="input-group">
+
+    <label>
+
+        Special Instructions
+
+    </label>
+
+    <textarea
+    id="instructions"
+    placeholder="Less spicy, extra chapati, no onions, etc.">
+
+    </textarea>
+
+</div>
+
+
+
+<!-- ORDER SUMMARY -->
+
+<div class="summary-box">
+
+    <h3>
+
+        Subscription Summary
+
+    </h3>
+
+    <div class="summary-row">
+
+        <span>
+
+            Plan:
+
+        </span>
+
+        <span id="summaryPlan">
+
+            Student Saver
+
+        </span>
+
+    </div>
+
+    <div class="summary-row">
+
+        <span>
+
+            Members:
+
+        </span>
+
+        <span id="summaryMembers">
+
+            1 Member
+
+        </span>
+
+    </div>
+
+    <div class="summary-row total">
+
+        <span>
+
+            Total Monthly Price:
+
+        </span>
+
+        <span id="summaryPrice">
+
+            ₹1,999
+
+        </span>
+
+    </div>
+
+</div>
+
+<button
+type="submit"
+class="submit-btn">
+
+    Confirm Subscription
+
+</button>
+
+</form>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<p class="refund-text">
+
+    💰 Cancel anytime and receive your eligible refund within
+    5–7 working days.
+
+</p>
+
+<footer>
+
+    <h2>
+
+        <i class="fa-solid fa-bowl-food"></i>
+
+        Home Feast
+
+    </h2>
+
+    <p>
+
+        Bringing authentic homemade food from trusted local chefs
+        directly to your doorstep with love, freshness, and care.
+
+    </p>
+
+    <div class="footer-links">
+
+        <a href="index.html">
+
+            Home
+
+        </a>
+
+        <a href="browse-cook.html">
+
+            Browse Cooks
+
+        </a>
+
+        <a href="subscription.html">
+
+            Plans
+
+        </a>
+
+        <a href="contact.html">
+
+            Contact
+
+        </a>
+
+    </div>
+
+    <p class="copyright">
+
+        © 2026 Home Feast. All Rights Reserved.
+
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+    // ==========================
+// GET PLAN FROM URL
+// ==========================
+
+const params = new URLSearchParams(window.location.search);
+
+const planId = params.get("plan");
+
+
+// ==========================
+// PLAN DETAILS
+// ==========================
+
+const plans = {
+
+    "student-plan":{
+
+        name:"Student Saver",
+        price:1999,
+        defaultMembers:1
+
+    },
+
+    "office-plan":{
+
+        name:"Office Essential",
+        price:3499,
+        defaultMembers:1
+
+    },
+
+    "family-plan":{
+
+        name:"Family Feast",
+        price:6999,
+        defaultMembers:4
+
+    },
+
+    "premium-plan":{
+
+        name:"Premium Wellness",
+        price:8999,
+        defaultMembers:1
+
+    }
+
+};
+
+
+// ==========================
+// GET ELEMENTS
+// ==========================
+
+const planInput =
+document.getElementById("selectedPlan");
+
+const memberInput =
+document.getElementById("members");
+
+const priceInput =
+document.getElementById("price");
+
+const summaryPlan =
+document.getElementById("summaryPlan");
+
+const summaryMembers =
+document.getElementById("summaryMembers");
+
+const summaryPrice =
+document.getElementById("summaryPrice");
+
+const plusBtn =
+document.getElementById("plusBtn");
+
+const minusBtn =
+document.getElementById("minusBtn");
+
+
+// ==========================
+// DEFAULT PLAN
+// ==========================
+
+let currentPlan =
+plans[planId] || plans["student-plan"];
+
+let memberCount =
+currentPlan.defaultMembers;
+
+
+// ==========================
+// UPDATE UI
+// ==========================
+
+function updateSubscriptionDetails(){
+
+    const totalPrice =
+    currentPlan.price * memberCount;
+
+    planInput.value =
+    currentPlan.name;
+
+    memberInput.value =
+    memberCount;
+
+    priceInput.value =
+    "₹" +
+    totalPrice.toLocaleString("en-IN") +
+    " / Month";
+
+    summaryPlan.innerText =
+    currentPlan.name;
+
+    summaryMembers.innerText =
+    memberCount +
+    (memberCount > 1
+        ? " Members"
+        : " Member");
+
+    summaryPrice.innerText =
+    "₹" +
+    totalPrice.toLocaleString("en-IN");
+
+}
+
+
+// ==========================
+// PLUS BUTTON
+// ==========================
+
+plusBtn.addEventListener(
+
+    "click",
+
+    ()=>{
+
+        memberCount++;
+
+        updateSubscriptionDetails();
+
+    }
+
+);
+
+
+// ==========================
+// MINUS BUTTON
+// ==========================
+
+minusBtn.addEventListener(
+
+    "click",
+
+    ()=>{
+
+        if(memberCount > 1){
+
+            memberCount--;
+
+            updateSubscriptionDetails();
+
+        }
+
+    }
+
+);
+
+
+
+// ==========================
+// INITIAL LOAD
+// ==========================
+
+updateSubscriptionDetails();
+
+
+// ==========================
+// SAVE SUBSCRIPTION
+// ==========================
+
+document
+.getElementById("subscriptionForm")
+.addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+        const subscription = {
+
+            plan: planInput.value,
+
+            members: memberInput.value,
+
+            price: priceInput.value,
+
+            name: document.getElementById("name").value,
+
+            phone: document.getElementById("phone").value,
+
+            address: document.getElementById("address").value,
+
+            mealType: document.getElementById("mealType").value,
+
+            deliveryTime: document.getElementById("deliveryTime").value,
+
+            instructions: document.getElementById("instructions").value,
+
+            date: new Date().toLocaleDateString()
+
+        };
+
+
+        let subscriptions = JSON.parse(
+
+            localStorage.getItem("subscriptions")
+
+        ) || [];
+
+
+        subscriptions.push(subscription);
+
+
+        localStorage.setItem(
+
+            "subscriptions",
+
+            JSON.stringify(subscriptions)
+
+        );
+
+
+        alert(
+
+            "🎉 Subscription added successfully!"
+
+        );
+
+
+        window.location.href =
+
+        "my-subscription.html";
+
+    }
+);
+</script>
+
+</body>
+</html>

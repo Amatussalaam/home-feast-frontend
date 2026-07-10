@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Home Feast | Category</title>
+
+<link
+rel="stylesheet"
+href="category.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+
+<!--=================================
+            NAVBAR
+==================================-->
+
+<header class="navbar">
+
+
+
+
+<div class="logo">
+
+    <a href="index.html">
+
+        <i class="fa-solid fa-utensils"></i>
+
+        <span>HOME FEAST</span>
+
+    </a>
+
+</div>
+<nav class="nav-links">
+
+<a href="index.html">
+
+Home
+
+</a>
+
+<a href="browse-cooks.html">
+
+Browse Cooks
+
+</a>
+
+<a href="subscription.html">
+
+Subscriptions
+
+</a>
+
+<a href="become-chef.html">
+
+Become a Chef
+
+</a>
+
+<a href="contact.html">
+
+Contact
+
+</a>
+
+</nav>
+
+
+
+<div class="nav-icons">
+
+<a
+href="wishlist.html"
+class="icon-btn">
+
+<i class="fa-regular fa-heart"></i>
+
+<span
+id="wishlistCount"
+class="badge">
+
+0
+
+</span>
+
+</a>
+
+
+<a
+href="cart.html"
+class="icon-btn">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<span
+id="cartCount"
+class="badge">
+
+0
+
+</span>
+
+</a>
+
+
+<a
+href="login.html"
+class="login-btn">
+
+Login
+
+</a>
+
+</div>
+
+</header>
+
+
+
+
+
+<!--=================================
+        CATEGORY HERO
+==================================-->
+
+<section class="category-banner">
+
+<div class="banner-overlay">
+
+<div class="breadcrumb">
+
+<a href="index.html">
+
+Home
+
+</a>
+
+<i class="fa-solid fa-angle-right"></i>
+
+<span id="breadcrumb">
+
+breakfast
+
+</span>
+
+</div>
+
+
+
+<h2 id="categoryTitle">
+
+Fresh From The Kitchen
+
+</h2>
+
+
+
+<p id="categoryDescription">
+
+Fresh homemade meals prepared daily by trusted Home Feast chefs using quality ingredients.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+
+
+<!--=================================
+        SEARCH & FILTERS
+==================================-->
+
+<section class="filter-section">
+
+<div class="filter-container">
+
+
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+
+type="text"
+
+id="searchFood"
+
+placeholder="Search homemade meals, chefs...">
+
+</div>
+
+
+
+
+
+<div class="filter-box">
+
+<select id="foodType">
+
+<option value="all">
+
+All Meals
+
+</option>
+
+<option value="veg">
+
+Veg
+
+</option>
+
+<option value="nonveg">
+
+Non-Veg
+
+</option>
+
+</select>
+
+
+
+<select id="sortBy">
+
+<option value="">
+
+Sort By
+
+</option>
+
+<option value="priceLow">
+
+Price : Low to High
+
+</option>
+
+<option value="priceHigh">
+
+Price : High to Low
+
+</option>
+
+<option value="rating">
+
+Highest Rated
+
+</option>
+
+<option value="name">
+
+A - Z
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+<!--=================================
+        CATEGORY STATISTICS
+==================================-->
+
+<section class="category-info">
+
+<div class="info-card">
+
+<i class="fa-solid fa-bowl-food"></i>
+
+<div>
+
+<h3 id="foodCount">
+
+0 Meals
+
+</h3>
+
+<p>
+
+Fresh Homemade Dishes
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="info-card">
+
+<i class="fa-solid fa-user-chef"></i>
+
+<div>
+
+<h3>
+
+Verified Chefs
+
+</h3>
+
+<p>
+
+Prepared Fresh Daily
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="info-card">
+
+<i class="fa-solid fa-truck-fast"></i>
+
+<div>
+
+<h3>
+
+20 - 40 mins
+
+</h3>
+
+<p>
+
+Average Delivery
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+<!--=================================
+            FOOD LIST
+==================================-->
+
+<section class="food-section">
+
+<div
+id="foodContainer"
+class="food-grid">
+
+<!-- JavaScript will generate all food cards here -->
+
+</div>
+
+</section>
+<!--=================================
+        FOOD DETAILS MODAL
+==================================-->
+
+<div
+class="food-modal"
+id="foodModal">
+
+<div class="modal-content">
+
+<span
+class="close-modal"
+id="closeModal">
+
+&times;
+
+</span>
+
+<img
+id="modalImage"
+class="modal-image"
+src=""
+alt="Food Image">
+
+<div class="modal-body">
+
+<h2 id="modalTitle">
+
+</h2>
+
+<div class="modal-rating">
+
+⭐ <span id="modalRating"></span>
+
+</div>
+
+<p class="modal-chef">
+
+👨‍🍳 Prepared by
+
+<strong id="modalChef"></strong>
+
+</p>
+
+<p class="modal-time">
+
+🚚 Delivery Time :
+
+<span id="modalTime"></span>
+
+</p>
+
+<p class="modal-price">
+
+₹<span id="modalPrice"></span>
+
+</p>
+
+<div class="modal-section">
+
+<h4>
+
+Ingredients
+
+</h4>
+
+<p id="modalIngredients">
+
+</p>
+
+</div>
+
+<div class="modal-section">
+
+<h4>
+
+Description
+
+</h4>
+
+<p id="modalDescription">
+
+</p>
+
+</div>
+
+
+<div class="modal-buttons">
+
+<button
+id="modalWishlist"
+class="wishlist">
+
+🤍 Wishlist
+
+</button>
+
+<button
+id="modalCart"
+class="cart">
+
+🛒 Add To Cart
+
+</button>
+
+</div></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!--=================================
+        WHY HOME FEAST
+==================================-->
+
+<section class="why-homefeast">
+
+<div class="section-title">
+
+<h2>
+
+Why Choose Home Feast?
+
+</h2>
+
+<p>
+
+Every meal is prepared fresh by verified home chefs using quality ingredients and authentic recipes.
+
+</p>
+
+</div>
+
+<div class="why-grid">
+
+<div class="why-card">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>
+
+Made With Love
+
+</h3>
+
+<p>
+
+Authentic homemade recipes prepared with care.
+
+</p>
+
+</div>
+
+<div class="why-card">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3>
+
+Fresh Ingredients
+
+</h3>
+
+<p>
+
+Quality vegetables, spices and premium ingredients.
+
+</p>
+
+</div>
+
+<div class="why-card">
+
+<i class="fa-solid fa-user-check"></i>
+
+<h3>
+
+Verified Home Chefs
+
+</h3>
+
+<p>
+
+Experienced cooks verified by Home Feast.
+
+</p>
+
+</div>
+
+<div class="why-card">
+
+<i class="fa-solid fa-truck-fast"></i>
+
+<h3>
+
+Fast Delivery
+
+</h3>
+
+<p>
+
+Fresh food delivered quickly to your doorstep.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+<!--=================================
+            CTA
+==================================-->
+
+<section class="category-cta">
+
+<h2>
+
+Can't Find Your Favourite Dish?
+
+</h2>
+
+<p>
+
+Browse hundreds of homemade dishes prepared by talented Home Feast chefs.
+
+</p>
+
+<div class="cta-buttons">
+
+<a
+href="browse-cooks.html"
+class="browse-btn">
+
+Browse All Chefs
+
+</a>
+
+<a
+href="subscription.html"
+class="browse-btn secondary">
+
+View Meal Plans
+
+</a>
+
+</div>
+
+</section>
+<!--=================================
+            FOOTER
+==================================-->
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-column">
+
+<h2>
+
+HOME FEAST
+
+</h2>
+
+<p>
+
+Enjoy fresh homemade food prepared by trusted local home chefs.
+
+Healthy, hygienic and delivered with love.
+
+</p>
+
+<div class="social-links">
+
+<a href="#">
+
+<i class="fab fa-facebook-f"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-x-twitter"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-linkedin-in"></i>
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<div class="footer-column">
+
+<h3>
+
+Quick Links
+
+</h3>
+
+<ul>
+
+<li>
+
+<a href="index.html">
+
+Home
+
+</a>
+
+</li>
+
+<li>
+
+<a href="browse-cooks.html">
+
+Browse Cooks
+
+</a>
+
+</li>
+
+<li>
+
+<a href="subscription.html">
+
+Subscriptions
+
+</a>
+
+</li>
+
+<li>
+
+<a href="become-chef.html">
+
+Become a Chef
+
+</a>
+
+</li>
+
+<li>
+
+<a href="contact.html">
+
+Contact
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="footer-column">
+
+<h3>
+
+Categories
+
+</h3>
+
+<ul>
+
+<li><a href="category.html?category=Breakfast">Breakfast</a></li>
+
+<li><a href="category.html?category=Lunch">Lunch</a></li>
+
+<li><a href="category.html?category=Dinner">Dinner</a></li>
+
+<li><a href="category.html?category=Healthy Meals">Healthy Meals</a></li>
+
+<li><a href="category.html?category=Desserts">Desserts</a></li>
+
+<li><a href="category.html?category=Combo Meal">Combo Meal</a></li>
+
+</ul>
+
+</div>
+
+
+
+<div class="footer-column">
+
+<h3>
+
+Contact
+
+</h3>
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+Hyderabad, India
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-phone"></i>
+
++91 9876543210
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-envelope"></i>
+
+support@homefeast.com
+
+</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+
+© 2026 Home Feast. All Rights Reserved.
+
+</p>
+
+</div>
+
+</footer>
+
+
+
+
+
+<!--=================================
+        BACK TO TOP
+==================================-->
+
+<button
+id="backToTop"
+class="back-top">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+
+
+
+<script src="category.js"></script>
+
+</body>
+
+</html>

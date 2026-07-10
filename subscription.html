@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Subscription Plans | Home Feast</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+    /* ============================================================
+   HOME FEAST — Subscription Page
+   Theme: "Fresh Greens"
+   Clean, appetite-friendly green palette — forest ink header/
+   footer, mint paper background, leaf-green accents with a
+   warm coral pop reserved for the one "Most Popular" badge.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+    --ink:#12271B;
+    --paper:#F6FBF6;
+    --paper-2:#E4F3E6;
+    --green:#22C55E;
+    --green-dark:#15803D;
+    --basil:#1B7A46;
+    --basil-dark:#125C33;
+    --coral:#EF6C4D;
+    --muted:#5E6B62;
+    --line: rgba(18,39,27,.12);
+    --shadow: 0 20px 45px rgba(18,39,27,.10);
+    --radius-lg: 26px;
+    --radius-sm: 14px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{ scroll-behavior:smooth; }
+
+body{
+    background:var(--paper);
+    color:var(--ink);
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(18,39,27,.06) 1px, transparent 0);
+    background-size:22px 22px;
+}
+
+h1,h2,h3{
+    font-family:'Fraunces','Inter',serif;
+    letter-spacing:-0.01em;
+}
+
+/* ==========================
+NAVBAR
+========================== */
+
+.navbar{
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(246,251,246,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:700;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+}
+
+.logo i{
+    margin-right:10px;
+    color:var(--green-dark);
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--ink);
+    font-weight:500;
+    font-size:15px;
+    position:relative;
+    padding-bottom:4px;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0;
+    height:2px;
+    background:var(--green-dark);
+    transition:width .25s ease;
+}
+
+.nav-links a:hover::after{ width:100%; }
+
+.login-btn{
+    background:var(--ink) !important;
+    color:var(--paper) !important;
+    padding:11px 22px;
+    border-radius:100px;
+    font-weight:600;
+}
+
+.login-btn::after{ display:none; }
+
+/* ==========================
+HERO
+========================== */
+
+.subscription-hero{
+    position:relative;
+    background:var(--ink);
+    color:var(--paper);
+    text-align:center;
+    padding:120px 8% 90px;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+.subscription-hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(34,197,94,.35), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(21,128,61,.35), transparent 45%);
+    z-index:-1;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 22px;
+    background:rgba(246,251,246,.1);
+    border:1px solid rgba(246,251,246,.35);
+    border-radius:100px;
+    font-weight:600;
+    font-size:14px;
+    margin-bottom:28px;
+    letter-spacing:.02em;
+}
+
+.subscription-hero h1{
+    font-size:clamp(38px,5.5vw,64px);
+    font-weight:600;
+    line-height:1.08;
+    margin-bottom:22px;
+}
+
+.subscription-hero p{
+    max-width:640px;
+    margin:auto;
+    line-height:1.75;
+    font-size:17px;
+    color:rgba(246,251,246,.78);
+}
+
+/* ==========================
+SECTION TITLES
+========================== */
+
+.subscription-section,
+.plans-section,
+.benefits-section,
+.faq-section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:56px;
+}
+
+.section-title span{
+    background:var(--paper-2);
+    color:var(--basil-dark);
+    padding:9px 22px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    display:inline-block;
+    margin-bottom:18px;
+}
+
+.section-title h2{
+    font-size:clamp(30px,3.6vw,44px);
+    font-weight:600;
+    margin-bottom:16px;
+    color:var(--ink);
+}
+
+.section-title p{
+    max-width:640px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.75;
+}
+
+/* ==========================
+PLANS
+========================== */
+
+.plans-grid,
+.plans-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:32px;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+.plan-card,
+.plan-box{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:44px 30px 34px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+}
+
+.plan-card::after,
+.plan-box::after{
+    content:"";
+    position:absolute;
+    left:24px; right:24px;
+    top:118px;
+    border-top:2px dashed var(--line);
+}
+
+.plan-card:hover,
+.plan-box:hover{
+    transform:translateY(-8px) rotate(-.4deg);
+    box-shadow:0 28px 55px rgba(18,39,27,.16);
+}
+
+.popular{
+    border:2px solid var(--green);
+    background:linear-gradient(180deg,#EFFBF1 0%, var(--paper) 40%);
+}
+
+.popular-badge{
+    position:absolute;
+    top:-16px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--coral);
+    color:var(--paper);
+    padding:9px 20px;
+    border-radius:100px;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 8px 18px rgba(239,108,77,.35);
+    white-space:nowrap;
+}
+
+.plan-icon{
+    font-size:52px;
+    margin-bottom:14px;
+    display:inline-block;
+    animation:sway 5s ease-in-out infinite;
+}
+
+@keyframes sway{
+    0%,100%{ transform:rotate(-4deg); }
+    50%{ transform:rotate(4deg); }
+}
+
+.plan-card h3,
+.plan-box h2{
+    font-size:25px;
+    font-weight:600;
+    margin-bottom:18px;
+    color:var(--ink);
+}
+
+.plan-price,
+.price{
+    font-family:'Fraunces',serif;
+    font-size:38px;
+    font-weight:700;
+    color:var(--basil-dark);
+    margin-bottom:8px;
+}
+
+.plan-price span,
+.price span{
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:500;
+    color:var(--muted);
+}
+
+.plan-save,
+.save-text{
+    background:var(--paper-2);
+    color:var(--basil-dark);
+    padding:9px;
+    border-radius:12px;
+    margin-bottom:28px;
+    font-weight:600;
+    font-size:14px;
+}
+
+.plan-card ul,
+.plan-box ul{
+    list-style:none;
+    text-align:left;
+    margin-bottom:30px;
+}
+
+.plan-card ul li,
+.plan-box ul li{
+    margin-bottom:13px;
+    color:var(--ink);
+    line-height:1.6;
+    font-size:14.5px;
+    padding-left:2px;
+}
+
+.plan-btn,
+.subscribe-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:100px;
+    background:var(--green-dark);
+    color:var(--paper);
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .25s ease, transform .2s ease;
+}
+
+.plan-btn:hover,
+.subscribe-btn:hover{
+    background:var(--basil-dark);
+    transform:scale(1.02);
+}
+
+.popular .plan-btn,
+.popular .subscribe-btn{
+    background:var(--green);
+    color:var(--ink);
+}
+
+.popular .plan-btn:hover,
+.popular .subscribe-btn:hover{
+    background:var(--coral);
+    color:var(--paper);
+}
+
+/* ==========================
+BENEFITS
+========================== */
+
+.benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:26px;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+.benefit-card{
+    background:var(--paper);
+    padding:36px 28px;
+    text-align:center;
+    border-radius:var(--radius-sm);
+    border:1px solid var(--line);
+    transition:transform .3s ease, border-color .3s ease;
+    font-size:38px;
+}
+
+.benefit-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--green);
+}
+
+.benefit-card h3{
+    font-size:19px;
+    font-weight:600;
+    margin:16px 0 10px;
+    color:var(--ink);
+}
+
+.benefit-card p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:14.5px;
+}
+
+/* ==========================
+FAQ
+========================== */
+
+.faq-section{
+    background:var(--paper-2);
+}
+
+.faq-box,
+.faq-container{
+    max-width:820px;
+    margin:auto;
+}
+
+.faq-item{
+    margin-bottom:16px;
+    background:var(--paper);
+    padding:26px 28px;
+    border-radius:var(--radius-sm);
+    border:1px solid var(--line);
+    border-left:4px solid var(--green);
+    transition:border-color .25s ease;
+}
+
+.faq-item:hover{
+    border-left-color:var(--coral);
+}
+
+.faq-item h3{
+    color:var(--ink);
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.faq-item p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:14.5px;
+}
+
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+    background:var(--ink);
+    color:var(--paper);
+    text-align:center;
+    padding:60px;
+}
+
+footer h2{
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+footer p{
+    opacity:.72;
+    margin-top:12px;
+    max-width:420px;
+    margin-inline:auto;
+    line-height:1.6;
+}
+.footer-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    margin:30px 0;
+
+    flex-wrap:wrap;
+
+}
+
+.footer-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    opacity:.8;
+
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    opacity:1;
+
+    color:#22C55E;
+
+}
+
+.copyright{
+
+    margin-top:25px;
+
+    font-size:14px;
+
+    opacity:.6;
+
+}
+/* ==========================
+ACCESSIBILITY
+========================== */
+
+a:focus-visible,
+button:focus-visible{
+    outline:2px solid var(--green-dark);
+    outline-offset:3px;
+}
+
+@media (prefers-reduced-motion:reduce){
+    .plan-icon{ animation:none; }
+    .plan-card, .plan-box, .benefit-card{ transition:none; }
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:16px;
+    }
+
+    .subscription-hero{
+        padding:90px 6% 70px;
+    }
+
+    .plans-grid,
+    .plans-container,
+    .benefits-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-bowl-food"></i>
+
+        Home Feast
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+
+            Home
+
+        </a>
+
+        <a href="browse-cook.html">
+
+            Browse Cooks
+
+        </a>
+
+        <a href="cart.html">
+
+            Cart
+
+        </a>
+
+        <a href="orders.html">
+
+            Orders
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="subscription-hero">
+
+    <span class="hero-badge">
+
+        🍱 Healthy Homemade Meal Plans
+
+    </span>
+
+    <h1>
+
+        Choose Your Perfect Subscription Plan
+
+    </h1>
+
+    <p>
+
+        Enjoy fresh homemade meals every day with flexible plans
+        designed for students, working professionals,
+        families, and health-conscious food lovers.
+
+    </p>
+
+</section>
+
+
+<!-- PLANS SECTION -->
+
+<section class="plans-section">
+
+    <div class="section-title">
+
+        <span>
+
+            Home Feast Plans
+
+        </span>
+
+        <h2>
+
+            Fresh Food, Better Savings
+
+        </h2>
+
+        <p>
+
+            Pick a plan that matches your lifestyle
+            and enjoy delicious homemade meals
+            delivered with love.
+
+        </p>
+
+    </div>
+
+
+    <div class="plans-grid">
+
+        <!-- STUDENT -->
+
+        <div
+        class="plan-card"
+        id="student-plan">
+
+            <div class="plan-icon">
+
+                🎓
+
+            </div>
+
+            <h3>
+
+                Student Saver
+
+            </h3>
+
+            <div class="plan-price">
+
+                ₹1,999
+
+                <span>
+
+                    / Month
+
+                </span>
+
+            </div>
+
+            <div class="plan-save">
+
+                Save ₹600/month
+
+            </div>
+
+            <ul>
+
+                <li>✓ Lunch or Dinner Daily</li>
+
+                <li>✓ 30 Meals Per Month</li>
+
+                <li>✓ Free Delivery</li>
+
+                <li>✓ Weekly Menu Rotation</li>
+
+                <li>✓ Healthy Homemade Food</li>
+
+            </ul>
+
+            <button
+            class="subscribe-btn"
+            data-plan="Student Saver"
+
+onclick="window.location.href='subscription-form.html?plan=student-plan'">
+
+
+                Subscribe Now
+
+            </button>
+
+        </div>
+
+
+        <!-- OFFICE -->
+
+        <div
+        class="plan-card popular"
+        id="office-plan">
+
+            <div class="popular-badge">
+
+                🔥 Most Popular
+
+            </div>
+
+            <div class="plan-icon">
+
+                💼
+
+            </div>
+
+            <h3>
+
+                Office Essential
+
+            </h3>
+
+            <div class="plan-price">
+
+                ₹3,499
+
+                <span>
+
+                    / Month
+
+                </span>
+
+            </div>
+
+            <div class="plan-save">
+
+                Save ₹1,200/month
+
+            </div>
+
+            <ul>
+
+                <li>✓ Lunch + Dinner Daily</li>
+
+                <li>✓ 60 Meals Per Month</li>
+
+                <li>✓ Priority Delivery</li>
+
+                <li>✓ Multiple Cuisine Options</li>
+
+                <li>✓ Weekend Special Meals</li>
+
+                <li>✓ Dedicated Support</li>
+
+            </ul>
+
+            <button
+            class="subscribe-btn"
+            data-plan="Office Essential"
+onclick="window.location.href='subscription-form.html?plan=office-plan'">
+                Subscribe Now
+
+            </button>
+
+        </div>
+
+
+        <!-- FAMILY -->
+
+        <div
+        class="plan-card"
+        id="family-plan">
+
+            <div class="plan-icon">
+
+                👨‍👩‍👧‍👦
+
+            </div>
+
+            <h3>
+
+                Family Feast
+
+            </h3>
+
+            <div class="plan-price">
+
+                ₹6,999
+
+                <span>
+
+                    / Month
+
+                </span>
+
+            </div>
+
+            <div class="plan-save">
+
+                Save ₹2,500/month
+
+            </div>
+
+            <ul>
+
+                <li>✓ Meals for 4 Members</li>
+
+                <li>✓ Lunch + Dinner Daily</li>
+
+                <li>✓ Family-Sized Portions</li>
+
+                <li>✓ Weekly Special Menu</li>
+
+                <li>✓ Festival Specials</li>
+
+                <li>✓ Free Delivery</li>
+
+            </ul>
+
+            <button
+            class="subscribe-btn"
+            data-plan="Family Feast"
+            onclick="window.location.href='subscription-form.html?plan=family-plan'">
+
+                Subscribe Now
+
+            </button>
+
+        </div>
+
+
+        <!-- PREMIUM -->
+
+        <div
+        class="plan-card"
+        id="premium-plan">
+
+            <div class="plan-icon">
+
+                🌟
+
+            </div>
+
+            <h3>
+
+                Premium Wellness
+
+            </h3>
+
+            <div class="plan-price">
+
+                ₹8,999
+
+                <span>
+
+                    / Month
+
+                </span>
+
+            </div>
+
+            <div class="plan-save">
+
+                Save ₹3,500/month
+
+            </div>
+
+            <ul>
+
+                <li>✓ Breakfast + Lunch + Dinner</li>
+
+                <li>✓ 90 Meals Per Month</li>
+
+                <li>✓ Customized Diet Plans</li>
+
+                <li>✓ Nutrition Tracking</li>
+
+                <li>✓ High Protein Options</li>
+
+                <li>✓ Premium Chef Support</li>
+
+            </ul>
+
+            <button
+            class="subscribe-btn"
+            data-plan="Premium Wellness"
+                        onclick="window.location.href='subscription-form.html?plan=premium-plan'">
+
+                Subscribe Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+
+<section class="benefits-section">
+
+    <div class="section-title">
+
+        <span>
+
+            Why Home Feast?
+
+        </span>
+
+        <h2>
+
+            Homemade Food With Care
+
+        </h2>
+
+    </div>
+
+    <div class="benefits-grid">
+
+        <div class="benefit-card">
+
+            🏠
+
+            <h3>
+
+                Homemade Meals
+
+            </h3>
+
+            <p>
+
+                Fresh food cooked with love by trusted local chefs.
+
+            </p>
+
+        </div>
+
+        <div class="benefit-card">
+
+            🚚
+
+            <h3>
+
+                Free Delivery
+
+            </h3>
+
+            <p>
+
+                Enjoy hassle-free doorstep delivery every day.
+
+            </p>
+
+        </div>
+
+        <div class="benefit-card">
+
+            🥗
+
+            <h3>
+
+                Healthy Ingredients
+
+            </h3>
+
+            <p>
+
+                Quality ingredients and nutritious meal options.
+
+            </p>
+
+        </div>
+
+        <div class="benefit-card">
+
+            👩‍🍳
+
+            <h3>
+
+                Verified Home Chefs
+
+            </h3>
+
+            <p>
+
+                Every chef is verified and quality checked.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+    <div class="section-title">
+
+        <span>
+
+            FAQs
+
+        </span>
+
+        <h2>
+
+            Frequently Asked Questions
+
+        </h2>
+
+    </div>
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+
+            <h3>
+
+                Can I cancel my subscription anytime?
+
+            </h3>
+
+            <p>
+
+                Yes, you can cancel or modify your plan whenever you want.
+
+            </p>
+
+        </div>
+
+        <div class="faq-item">
+
+            <h3>
+
+                Are vegetarian and non-vegetarian options available?
+
+            </h3>
+
+            <p>
+
+                Yes, all plans support both veg and non-veg preferences.
+
+            </p>
+
+        </div>
+
+        <div class="faq-item">
+
+            <h3>
+
+                Can I upgrade my plan later?
+
+            </h3>
+
+            <p>
+
+                Absolutely! You can switch between plans anytime.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>
+
+        <i class="fa-solid fa-bowl-food"></i>
+        Home Feast
+
+    </h2>
+
+    <p>
+
+        Bringing authentic homemade food from trusted local chefs
+        directly to your doorstep with love, freshness, and care.
+
+    </p>
+
+    <div class="footer-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="browse-cook.html">Browse Cooks</a>
+
+        <a href="subscription.html">Plans</a>
+
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <p class="copyright">
+
+        © 2026 Home Feast. All Rights Reserved.
+
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+const token = localStorage.getItem("token");
+
+if(!token){
+
+    alert("Please Login First");
+
+    window.location.href="login.html";
+
+}
+const params = new URLSearchParams(window.location.search);
+
+const selectedPlan = params.get("plan");
+
+if(selectedPlan){
+
+    const planCard = document.getElementById(selectedPlan);
+
+    if(planCard){
+
+        planCard.scrollIntoView({
+
+            behavior:"smooth"
+
+        });
+
+        planCard.style.border = "4px solid #22C55E";
+
+        planCard.style.transform = "scale(1.03)";
+
+    }
+
+}
+
+
+
+</script>
+
+</body>
+</html>

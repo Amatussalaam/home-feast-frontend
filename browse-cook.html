@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Browse Home Chefs | Home Feast</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+background:#F8FAFC;
+
+}
+
+/* ==========================
+NAVBAR
+========================== */
+
+.navbar{
+
+padding:20px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:white;
+
+box-shadow:0 2px 20px rgba(0,0,0,.05);
+
+position:sticky;
+
+top:0;
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:700;
+
+color:#15803D;
+
+}
+
+.logo i{
+
+margin-right:10px;
+
+}
+
+.nav-links{
+
+display:flex;
+
+gap:20px;
+
+align-items:center;
+
+}
+
+.nav-links a{
+
+text-decoration:none;
+
+color:#111827;
+
+font-weight:500;
+
+transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+color:#22C55E;
+
+}
+
+.back-btn{
+
+background:#22C55E;
+
+color:white;
+
+padding:12px 24px;
+
+border-radius:12px;
+
+text-decoration:none;
+
+font-weight:600;
+
+}
+
+/* ==========================
+HERO
+========================== */
+
+.browse-hero{
+
+background:linear-gradient(
+135deg,
+#20c143,
+#86ed20
+);
+
+padding:100px 8%;
+
+text-align:center;
+
+color:white;
+
+}
+
+.hero-badge{
+
+display:inline-block;
+
+padding:10px 25px;
+
+background:rgba(255,255,255,.2);
+
+border-radius:50px;
+
+font-weight:600;
+
+margin-bottom:25px;
+
+}
+
+.browse-hero h1{
+
+font-size:55px;
+
+margin-bottom:25px;
+
+}
+
+.browse-hero p{
+
+max-width:700px;
+
+margin:auto;
+
+font-size:18px;
+
+line-height:1.8;
+
+}
+
+/* ==========================
+FILTERS
+========================== */
+
+.filter-section{
+
+background:white;
+
+padding:40px 8%;
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+
+}
+
+.filter-section input{
+
+width:350px;
+
+padding:16px;
+
+border:2px solid #E5E7EB;
+
+border-radius:15px;
+
+outline:none;
+
+}
+
+.filter-section input:focus{
+
+border-color:#22C55E;
+
+}
+
+.filter-section select{
+
+padding:16px 25px;
+
+border:2px solid #E5E7EB;
+
+border-radius:15px;
+
+outline:none;
+
+cursor:pointer;
+
+background:white;
+
+}
+
+/* ==========================
+CHEFS SECTION
+========================== */
+
+.chefs-section{
+
+padding:90px 8%;
+
+}
+
+.section-title{
+
+text-align:center;
+
+margin-bottom:60px;
+
+}
+
+.section-title span{
+
+background:#DCFCE7;
+
+padding:10px 25px;
+
+border-radius:50px;
+
+color:#15803D;
+
+font-weight:600;
+
+display:inline-block;
+
+margin-bottom:20px;
+
+}
+
+.section-title h2{
+
+font-size:45px;
+
+color:#111827;
+
+margin-bottom:20px;
+
+}
+
+.section-title p{
+
+color:#6B7280;
+
+max-width:700px;
+
+margin:auto;
+
+line-height:1.8;
+
+}
+
+/* ==========================
+CHEF GRID
+========================== */
+
+.chef-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(320px,1fr)
+);
+
+gap:35px;
+
+}
+
+/* ==========================
+CHEF CARD
+========================== */
+
+.chef-card{
+
+background:white;
+
+border-radius:30px;
+
+overflow:hidden;
+
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.chef-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.chef-image{
+
+height:250px;
+
+overflow:hidden;
+
+}
+
+.chef-image img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+.chef-content{
+
+padding:30px;
+
+}
+
+.chef-top{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:15px;
+
+}
+
+.chef-top h3{
+
+font-size:25px;
+
+}
+
+.rating{
+
+color:#F59E0B;
+
+font-weight:600;
+
+}
+
+.chef-info{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-bottom:20px;
+
+color:#6B7280;
+
+font-size:14px;
+
+}
+
+.chef-content p{
+
+line-height:1.8;
+
+color:#4B5563;
+
+margin-bottom:25px;
+
+}
+
+.view-btn{
+
+display:block;
+
+width:100%;
+
+border:none;
+
+cursor:pointer;
+
+font-size:16px;
+
+text-align:center;
+
+padding:15px;
+
+background:#22C55E;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:15px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+.view-btn:hover{
+
+background:#15803D;
+
+}
+.chef-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.modal-content{
+
+    background:white;
+
+    width:90%;
+
+    max-width:800px;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    position:relative;
+
+}
+
+.close-modal{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+    font-size:35px;
+
+    cursor:pointer;
+
+}
+.subscribe-btn{
+
+background:#22C55E;
+
+color:white;
+
+border:none;
+
+padding:15px 30px;
+
+border-radius:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+margin-top:20px;
+
+}
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+
+background:#111827;
+
+color:white;
+
+padding:50px;
+
+text-align:center;
+
+margin-top:100px;
+
+}
+
+footer p{
+
+opacity:.8;
+
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.navbar{
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.browse-hero h1{
+
+font-size:40px;
+
+}
+
+.filter-section{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.filter-section input{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-bowl-food"></i>
+
+Home Feast
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">
+
+Home
+
+</a>
+
+<a href="cart.html">
+
+Cart
+
+</a>
+
+<a href="orders.html">
+
+Orders
+
+</a>
+
+<a
+href="login.html"
+class="back-btn">
+
+Login
+
+</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="browse-hero">
+
+<span class="hero-badge">
+
+👩‍🍳 Verified Home Chefs
+
+</span>
+
+<h1>
+
+Discover Homemade Food Near You
+
+</h1>
+
+<p>
+
+Browse trusted local home chefs,
+explore their specialties,
+and enjoy fresh homemade meals
+made with love.
+
+</p>
+
+</section>
+
+<!-- FILTERS -->
+
+<section class="filter-section">
+
+<input
+type="text"
+id="searchChef"
+placeholder="Search chefs or cuisines...">
+
+<select id="cuisineFilter">
+
+<option value="all">
+
+All Cuisines
+
+</option>
+
+<option value="South Indian">
+
+South Indian
+
+</option>
+
+<option value="North Indian">
+
+North Indian
+
+</option>
+
+<option value="Hyderabadi">
+
+Hyderabadi
+
+</option>
+
+<option value="Healthy">
+
+Healthy Meals
+
+</option>
+
+<option value="Bakery">
+
+Bakery
+
+</option>
+
+</select>
+
+<select id="foodFilter">
+
+<option value="all">
+
+Veg & Non-Veg
+
+</option>
+
+<option value="Veg">
+
+Veg
+
+</option>
+
+<option value="Non-Veg">
+
+Non-Veg
+
+</option>
+
+</select>
+
+</section>
+
+<!-- CHEFS -->
+
+<section class="chefs-section">
+
+<div class="section-title">
+
+<span>
+
+Top Rated Home Chefs
+
+</span>
+
+<h2>
+
+Meet Our Amazing Cooks
+
+</h2>
+
+<p>
+
+Every chef is verified,
+experienced,
+and passionate about
+bringing homemade goodness
+to your table.
+
+</p>
+
+</div>
+
+<div class="chef-grid">
+
+<!-- CHEF CARDS WILL COME HERE -->
+
+<!-- CHEF 1 -->
+
+<div
+class="chef-card"
+data-name="Saffron Heritage Kitchen"
+data-cuisine="Hyderabadi"
+data-food="Non-Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef1.jpg"
+        alt="Saffron Heritage Kitchen">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Saffron Heritage Kitchen
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.9
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🍛 Hyderabadi
+            </span>
+
+            <span>
+                🍖 Non-Veg
+            </span>
+
+        </div>
+
+        <p>
+
+            Authentic biryanis,
+            haleem, kebabs,
+            shawarmas, and rich
+            traditional family recipes.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Saffron Heritage Kitchen',
+
+'images/chef1.jpg',
+
+'Authentic Hyderabadi family recipes, biryanis, kebabs, haleem, and traditional festive dishes.',
+
+'Dum Biryani ₹249',
+
+'Chicken Shawarma ₹179',
+
+'Saffron Mandi ₹346',
+
+'Mutton Palak ₹279',
+
+'Grilled Chicken ₹229'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+<!-- CHEF 2 -->
+
+<div
+class="chef-card"
+data-name="Hyderabad Spice House"
+data-cuisine="Hyderabadi"
+data-food="Non-Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef2.jpg"
+        alt="Hyderabad Spice House">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Hyderabad Spice House
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.8
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+            <span>
+                🍛 Hyderabadi
+            </span>
+
+
+            <span>
+                🍖 Non-Veg
+            </span>
+
+        </div>
+
+        
+
+         <p>
+
+    Aromatic rice dishes,
+    succulent grilled meats,
+    hearty stews,
+    and authentic regional delicacies.
+
+</p>
+
+    
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Hyderabad Spice House',
+
+'images/chef2.jpg',
+
+'Traditional regional dishes, aromatic rice preparations, grilled specialties, and hearty meals.',
+
+'Mutton Pulao ₹269',
+
+'Chicken Shawarma ₹179',
+
+'Grilled Chicken ₹229',
+
+'Butter Chicken ₹259',
+
+'Dum Biryani ₹249'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 3 -->
+
+<div
+class="chef-card"
+data-name="Healthy Bites"
+data-cuisine="Healthy"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef3.jpg"
+        alt="Healthy Bites">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Healthy Bites
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.7
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🥗 Healthy
+            </span>
+
+            <span>
+                🌱 Veg
+            </span>
+
+        </div>
+
+        <p>
+
+            Nutritious meals,
+            salads, oats bowls,
+            and healthy snacks.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Healthy Bites',
+
+'images/chef3.jpg',
+
+'Nutritious homemade meals, healthy bowls, fresh juices, and balanced diet foods.',
+
+'Oats Bowl ₹119',
+
+'Greek Salad ₹149',
+
+'Mango Juice ₹89',
+
+'Khichdi ₹109',
+
+'Rice & Dal ₹99'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 4 -->
+
+<div
+class="chef-card"
+data-name="Punjab Rasoi"
+data-cuisine="North Indian"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef4.jpg"
+        alt="Punjab Rasoi">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Punjab Rasoi
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.8
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🥘 North Indian
+            </span>
+
+            <span>
+                🥗 Veg
+            </span>
+
+        </div>
+
+        <p>
+
+            Paneer dishes,
+            naan, parathas,
+            and rich Punjabi meals.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Punjab Rasoi',
+
+'images/chef4.jpg',
+
+'Rich Punjabi flavors with homemade paneer dishes, breads, and wholesome family meals.',
+
+'Paneer Thali ₹149',
+
+'Aloo Paratha ₹89',
+
+'Baked Garlic Naan ₹79',
+
+'Veg Pulao ₹139',
+
+'Pav Bhaji ₹129'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 5 -->
+
+<div
+class="chef-card"
+data-name="Sweet Oven"
+data-cuisine="Bakery"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef5.jpg"
+        alt="Sweet Oven">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Sweet Oven
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.9
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🍪 Bakery
+            </span>
+
+            <span>
+                🥐 Veg
+            </span>
+
+        </div>
+
+        <p>
+
+            Fresh cakes,
+            cookies, breads,
+            pastries, and desserts.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Sweet Oven',
+
+'images/chef5.jpg',
+
+'Freshly baked homemade goodies, cookies, desserts, cakes, and artisan breads.',
+
+'Chocolate Chip Cookies ₹129',
+
+'Baked Garlic Naan ₹79',
+
+'Latte Coffee ₹99',
+
+'Masala Chai ₹39',
+
+'Mango Juice ₹89'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 6 -->
+
+<div
+class="chef-card"
+data-name="Chicken Delight"
+data-cuisine="North Indian"
+data-food="Non-Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef6.jpg"
+        alt="Chicken Delight">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Chicken Delight
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.8
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🍗 North Indian
+            </span>
+
+            <span>
+                🍖 Non-Veg
+            </span>
+
+        </div>
+
+        <p>
+
+            Butter chicken,
+            grilled chicken,
+            shawarma, and more.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Chicken Delight',
+
+'images/chef6.jpg',
+
+'Specialists in delicious chicken dishes, grills, curries, and homemade non-veg favorites.',
+
+'Butter Chicken ₹259',
+
+'Grilled Chicken ₹229',
+
+'Chicken Shawarma ₹179',
+
+'Dum Biryani ₹249',
+
+'Omelette with Veggies ₹99'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+<!-- ===chef7=== -->
+<div
+class="chef-card"
+data-name="Priya Kitchen"
+data-cuisine="South Indian"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef7.jpg"
+        alt="Priya Kitchen">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>
+                Priya Kitchen
+            </h3>
+
+            <span class="rating">
+                ⭐ 4.9
+            </span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🍛 South Indian
+            </span>
+
+            <span>
+                🥗 Veg
+            </span>
+
+        </div>
+
+        <p>
+
+            Homemade idli, dosa,
+            meals, and healthy
+            traditional recipes.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Priya Kitchen',
+
+'images/chef7.jpg',
+
+'Traditional homemade South Indian meals prepared with love.',
+
+'Idli ₹39',
+
+'Dosa ₹45',
+'Mysore Bonda ₹39',
+'Vada ₹39',
+'Veg Pulao ₹139'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+<!-- CHEF 7 -->
+
+<div
+class="chef-card"
+data-name="Ammamma Foods"
+data-cuisine="South Indian"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef8.jpg"
+        alt="Ammamma Foods">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>Ammamma Foods</h3>
+
+            <span class="rating">⭐ 4.9</span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>🍛 South Indian</span>
+
+            <span>🥗 Veg</span>
+
+
+        </div>
+
+        <p>
+
+            Traditional Andhra meals,
+            homemade pickles,
+            and village-style recipes.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Ammamma Foods',
+
+'images/chef8.jpg',
+
+'Traditional Andhra-style meals, homemade pickles, and village-inspired family recipes.',
+
+'Rice & Dal ₹99',
+
+'Veg Pulao ₹139',
+
+'Khichdi ₹109',
+
+'Aloo Paratha ₹89',
+
+'Pav Bhaji ₹129'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 8 -->
+
+<div
+class="chef-card"
+data-name="Royal Mughlai"
+data-cuisine="Hyderabadi"
+data-food="Non-Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef9.jpg"
+        alt="Royal Mughlai">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>Royal Mughlai</h3>
+
+            <span class="rating">⭐ 4.8</span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>
+                🍛 Hyderabadi
+            </span>
+
+
+            <span>🍖 Non-Veg</span>
+
+        </div>
+
+        <p>
+
+            Rich Mughlai curries,
+            kebabs,
+            and authentic royal dishes.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Royal Mughlai',
+
+'images/chef9.jpg',
+
+'Rich Mughlai delicacies, royal curries, kebabs, and traditional festive dishes.',
+
+'Mutton Palak ₹279',
+
+'Dum Biryani ₹249',
+
+'Butter Chicken ₹259',
+
+'Chicken Shawarma ₹179',
+
+'Grilled Chicken ₹229'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 9 -->
+
+<div
+class="chef-card"
+data-name="Green Bowl Kitchen"
+data-cuisine="Healthy"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef10.jpg"
+        alt="Green Bowl Kitchen">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>Green Bowl Kitchen</h3>
+
+            <span class="rating">⭐ 4.7</span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>🥗 Healthy Meals</span>
+
+            <span>🌱 Veg</span>
+
+        </div>
+
+        <p>
+
+            Protein-rich meals,
+            detox juices,
+            salads,
+            and healthy snacks.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Green Bowl Kitchen',
+
+'images/chef10.jpg',
+
+'Fresh salads, healthy bowls, detox drinks, and protein-rich homemade meals.',
+
+'Greek Salad ₹149',
+
+'Oats Bowl ₹119',
+
+'Mango Juice ₹89',
+
+'Khichdi ₹109',
+
+'Rice & Dal ₹99'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 10 -->
+
+<div
+class="chef-card"
+data-name="Coastal Delights"
+data-cuisine="South Indian"
+data-food="Non-Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef11.jpg"
+        alt="Coastal Delights">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>Coastal Delights</h3>
+
+            <span class="rating">⭐ 4.8</span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>🐟 Coastal</span>
+
+            <span>🍖 Non-Veg</span>
+
+        </div>
+
+        <p>
+
+            Fish curries,
+            prawns,
+            crab dishes,
+            and coastal specialties.
+
+        </p>
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Coastal Delights',
+
+'images/chef11.jpg',
+
+'Fresh coastal homemade delicacies including seafood curries, prawns, and traditional South Indian recipes.',
+
+'Fish Curry ₹249',
+
+'Prawn Fry ₹299',
+
+'Crab Masala ₹329',
+
+'Grilled Fish ₹279',
+
+'Rice & Dal ₹99'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+
+
+<!-- CHEF 11 -->
+
+<div
+class="chef-card"
+data-name="Grandma Bakery"
+data-cuisine="Bakery"
+data-food="Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef12.jpg"
+        alt="Grandma Bakery">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>Grandma Bakery</h3>
+
+            <span class="rating">⭐ 5.0</span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>🍰 Bakery</span>
+
+            <span>🥐 Veg</span>
+
+        </div>
+
+        <p>
+
+            Homemade cakes,
+            cookies,
+            muffins,
+            and festive desserts.
+
+        </p>
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Grandma Bakery',
+
+'images/chef12.jpg',
+
+'Homemade cookies, festive sweets, baked treats, and traditional bakery delights.',
+
+'Chocolate Chip Cookies ₹129',
+
+'Masala Chai ₹39',
+
+'Latte Coffee ₹99',
+
+'Mango Juice ₹89',
+
+'Baked Garlic Naan ₹79'
+
+)">
+
+View Profile
+
+</button>
+
+    </div>
+
+</div>
+
+
+<!-- CHEF 12 -->
+
+<div
+class="chef-card"
+data-name="Tandoori Junction"
+data-cuisine="North Indian"
+data-food="Non-Veg">
+
+    <div class="chef-image">
+
+        <img
+        src="images/chef13.jpg"
+        alt="Tandoori Junction">
+
+    </div>
+
+    <div class="chef-content">
+
+        <div class="chef-top">
+
+            <h3>Tandoori Junction</h3>
+
+            <span class="rating">⭐ 4.9</span>
+
+        </div>
+
+        <div class="chef-info">
+
+            <span>🔥 Tandoori</span>
+
+            <span>🍗 Non-Veg</span>
+
+        </div>
+
+        <p>
+
+            Tandoori chicken,
+            kebabs,
+            naan,
+            and smoky grilled dishes.
+
+        </p>
+
+<button
+class="view-btn"
+
+onclick="openChefProfile(
+
+'Tandoori Junction',
+
+'images/chef13.jpg',
+
+'Authentic tandoori specialties, grilled dishes, kebabs, and North Indian favorites.',
+
+'Grilled Chicken ₹229',
+
+'Butter Chicken ₹259',
+
+'Chicken Shawarma ₹179',
+
+'Baked Garlic Naan ₹79',
+
+'Dum Biryani ₹249'
+
+)">
+
+View Profile
+
+</button>
+    </div>
+
+</div>
+</div>
+<div class="chef-modal" id="chefModal">
+
+    <div class="modal-content">
+
+        <span class="close-modal">
+
+            &times;
+
+        </span>
+
+        <div id="modalBody">
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>
+
+🍱 Home Feast
+
+</h2>
+
+<br>
+
+<p>
+
+Connecting families with trusted
+local home chefs.
+
+</p>
+
+</footer>
+<script>
+    const searchInput =
+document.getElementById("searchChef");
+
+const cuisineFilter =
+document.getElementById("cuisineFilter");
+
+const foodFilter =
+document.getElementById("foodFilter");
+
+const chefCards =
+document.querySelectorAll(".chef-card");
+
+
+function filterChefs(){
+
+const search =
+searchInput.value.toLowerCase();
+
+const cuisine =
+cuisineFilter.value;
+
+const food =
+foodFilter.value;
+
+chefCards.forEach(card=>{
+
+const name =
+card.dataset.name.toLowerCase();
+
+const chefCuisine =
+card.dataset.cuisine;
+
+const chefFood =
+card.dataset.food;
+
+const matchesSearch =
+
+name.includes(search) ||
+
+chefCuisine
+.toLowerCase()
+.includes(search);
+
+const matchesCuisine =
+
+cuisine==="all" ||
+
+chefCuisine===cuisine;
+
+const matchesFood =
+
+food==="all" ||
+
+chefFood===food;
+
+if(
+
+matchesSearch &&
+
+matchesCuisine &&
+
+matchesFood
+
+){
+
+card.style.display="block";
+
+}
+
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+
+searchInput
+.addEventListener(
+
+"keyup",
+
+filterChefs
+
+);
+
+cuisineFilter
+.addEventListener(
+
+"change",
+
+filterChefs
+
+);
+
+foodFilter
+.addEventListener(
+
+"change",
+
+filterChefs
+
+);
+
+
+
+/* ==========================
+CHEF PROFILE MODAL
+========================== */
+
+function openChefProfile(
+
+name,
+image,
+description,
+dish1,
+dish2,
+dish3,
+dish4,
+dish5
+
+){
+
+document.getElementById(
+"chefModal"
+).style.display="flex";
+
+document.getElementById(
+"modalBody"
+).innerHTML=`
+
+<img
+src="${image}"
+style="
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:25px;
+">
+
+<h2
+style="
+color:#15803D;
+margin-bottom:15px;
+">
+
+${name}
+
+</h2>
+
+<p
+style="
+line-height:1.8;
+color:#4B5563;
+margin-bottom:25px;
+">
+
+${description}
+
+</p>
+
+<h3
+style="
+margin-bottom:15px;
+">
+
+Popular Dishes 🍱
+
+</h3>
+
+<ul
+style="
+line-height:2;
+margin-left:20px;
+">
+
+<li>${dish1}</li>
+
+<li>${dish2}</li>
+
+<li>${dish3}</li>
+
+<li>${dish4}</li>
+
+<li>${dish5}</li>
+
+
+</ul>
+
+<button
+class="subscribe-btn"
+onclick="alert('Subscription feature coming next!')">
+
+Subscribe Plan
+
+</button>
+
+`;
+
+}
+
+
+/* CLOSE MODAL */
+
+document
+.querySelector(".close-modal")
+.addEventListener("click",()=>{
+
+document.getElementById(
+"chefModal"
+).style.display="none";
+
+});
+
+
+window.addEventListener("click",(e)=>{
+
+if(
+
+e.target.id==="chefModal"
+
+){
+
+document.getElementById(
+"chefModal"
+).style.display="none";
+
+}
+
+});
+
+
+</script>
+</body>
+
+</html>

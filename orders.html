@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Orders | Home Feast</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#F8FAFC;
+}
+
+/* HEADER */
+
+.orders-header{
+
+    background:linear-gradient(
+        135deg,
+        #22C55E,
+        #15803D
+    );
+
+    color:white;
+
+    padding:70px 10%;
+}
+
+.orders-header h1{
+
+    font-size:42px;
+    margin-bottom:15px;
+
+}
+
+.orders-header p{
+
+    opacity:.9;
+    font-size:18px;
+
+}
+
+/* CONTAINER */
+
+.orders-container{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:60px auto;
+
+}
+
+/* EMPTY */
+
+.empty-orders{
+
+    background:white;
+
+    padding:80px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.empty-orders img{
+
+    width:220px;
+    margin-bottom:25px;
+
+}
+
+.empty-orders h2{
+
+    color:#111827;
+    margin-bottom:15px;
+
+}
+
+.empty-orders p{
+
+    color:#6B7280;
+    margin-bottom:30px;
+
+}
+
+.shop-btn{
+
+    background:#22C55E;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 35px;
+
+    border-radius:12px;
+
+    display:inline-block;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.shop-btn:hover{
+
+    background:#15803D;
+
+}
+
+/* ORDER CARD */
+
+.order-card{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.order-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+    border-bottom:1px solid #E5E7EB;
+
+    padding-bottom:20px;
+
+}
+
+.order-id{
+
+    color:#22C55E;
+    font-weight:700;
+
+}
+
+.order-date{
+
+    color:#6B7280;
+
+}
+
+/* ITEMS */
+
+.order-items{
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+}
+
+.order-item{
+
+    display:flex;
+    gap:20px;
+    align-items:center;
+
+}
+
+.order-item img{
+
+    width:100px;
+    height:100px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+}
+
+.item-info{
+
+    flex:1;
+
+}
+
+.item-info h3{
+
+    margin-bottom:8px;
+
+}
+
+.item-info p{
+
+    color:#6B7280;
+
+}
+
+.item-price{
+
+    font-size:20px;
+    font-weight:700;
+    color:#22C55E;
+
+}
+
+/* SUMMARY */
+
+.order-summary{
+
+    margin-top:30px;
+
+    border-top:1px solid #E5E7EB;
+
+    padding-top:25px;
+
+}
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:15px;
+
+}
+
+.total{
+
+    font-size:22px;
+    font-weight:700;
+
+    color:#15803D;
+
+}
+
+.payment-badge{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    padding:8px 20px;
+
+    border-radius:50px;
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    font-weight:600;
+
+}
+
+.status{
+
+    background:#FEF3C7;
+
+    color:#D97706;
+
+    padding:8px 20px;
+
+    border-radius:50px;
+
+    display:inline-block;
+
+    margin-left:15px;
+
+    font-weight:600;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.order-top{
+
+flex-direction:column;
+gap:15px;
+
+align-items:flex-start;
+
+}
+
+.order-item{
+
+flex-direction:column;
+align-items:flex-start;
+
+}
+
+.order-item img{
+
+width:100%;
+
+height:200px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="orders-header">
+
+    <h1>My Orders 🍱</h1>
+
+    <p>
+        Track your previous orders and meal history.
+    </p>
+
+</header>
+
+
+<section class="orders-container" id="ordersContainer">
+
+</section>
+
+
+<script>
+const token = localStorage.getItem("token");
+
+if(!token){
+
+    alert("Please Login First");
+
+    window.location.href="login.html";
+
+}
+/* LOAD ORDERS */
+
+const ordersContainer =
+document.getElementById(
+    "ordersContainer"
+);
+
+const orders =
+JSON.parse(
+    localStorage.getItem(
+        "homeFeastOrders"
+    )
+) || [];
+
+
+/* EMPTY STATE */
+
+if(orders.length===0){
+
+ordersContainer.innerHTML=`
+
+<div class="empty-orders">
+
+<img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png">
+
+<h2>No Orders Yet</h2>
+
+<p>
+You haven't placed any orders yet.
+Start exploring delicious homemade meals!
+</p>
+
+<a
+href="index.html"
+class="shop-btn">
+
+Browse Meals
+
+</a>
+
+</div>
+
+`;
+
+}
+
+
+/* SHOW ORDERS */
+
+else{
+
+orders.reverse().forEach(order=>{
+
+let itemsHTML="";
+
+order.items.forEach(item=>{
+
+itemsHTML+=`
+
+<div class="order-item">
+
+<img src="${item.image}">
+
+<div class="item-info">
+
+<h3>${item.name}</h3>
+
+<p>
+Quantity:
+${item.quantity}
+</p>
+
+</div>
+
+<div class="item-price">
+
+₹${item.price}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+
+ordersContainer.innerHTML+=`
+
+<div class="order-card">
+
+<div class="order-top">
+
+<div>
+
+<h3 class="order-id">
+
+Order #${order.id}
+
+</h3>
+
+<p class="order-date">
+
+${order.date}
+
+</p>
+
+</div>
+
+</div>
+
+<div class="order-items">
+
+${itemsHTML}
+
+</div>
+
+<div class="order-summary">
+
+<div class="summary-row">
+
+<span>Subtotal</span>
+
+<span>
+
+₹${order.subtotal}
+
+</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>Delivery Fee</span>
+
+<span>
+
+₹${order.delivery}
+
+</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>Platform Fee</span>
+
+<span>
+
+₹${order.platform}
+
+</span>
+
+</div>
+
+<div class="summary-row total">
+
+<span>Total</span>
+
+<span>
+
+₹${order.total}
+
+</span>
+
+</div>
+
+<div class="payment-badge">
+
+${order.payment}
+
+</div>
+
+<div class="status">
+
+Preparing 🍳
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

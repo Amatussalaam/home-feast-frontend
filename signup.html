@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | Home Feast</title>
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#F7FFF9;
+}
+
+.signup-page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+/* LEFT SIDE */
+
+.signup-left{
+
+    background:url(images/signup-bg.jpg);
+
+    background-size:cover;
+    background-position:center;
+
+}
+
+.overlay{
+
+    width:100%;
+    height:100%;
+
+    background:rgba(22, 22, 22, 0.8);
+
+    display:flex;
+    align-items:center;
+
+    padding:80px;
+}
+
+.brand-content{
+
+    color:white;
+
+}
+
+.brand-content h1{
+
+    font-size:50px;
+    margin-bottom:20px;
+
+}
+
+.brand-content h2{
+
+    font-size:42px;
+    margin-bottom:20px;
+    line-height:1.3;
+
+}
+
+.brand-content p{
+
+    line-height:1.8;
+    margin-bottom:40px;
+
+}
+
+.features{
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+}
+
+.features div{
+
+    display:flex;
+    gap:15px;
+    align-items:center;
+
+}
+
+.features i{
+
+    color:#A7F3D0;
+
+}
+
+/* RIGHT SIDE */
+
+.signup-right{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.signup-card{
+
+    background:white;
+
+    width:100%;
+    max-width:500px;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+
+}
+
+.back-btn{
+
+    text-decoration:none;
+    color:#15803D;
+    font-weight:600;
+
+}
+
+.signup-card h2{
+
+    margin-top:25px;
+    font-size:36px;
+
+}
+
+.subtitle{
+
+    color:#6B7280;
+
+    margin:15px 0 35px;
+
+}
+
+/* FORM */
+
+.input-group{
+
+    margin-bottom:20px;
+
+}
+
+.input-group label{
+
+    display:block;
+    margin-bottom:10px;
+
+    font-weight:600;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:2px solid #E5E7EB;
+
+    border-radius:15px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.input-group input:focus{
+
+    border-color:#22C55E;
+
+}
+
+.password-box{
+
+    position:relative;
+
+}
+
+.password-box i{
+
+    position:absolute;
+
+    right:20px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+    color:#6B7280;
+
+}
+
+.signup-btn{
+
+    width:100%;
+
+    border:none;
+
+    background:#22C55E;
+
+    color:white;
+
+    padding:16px;
+
+    border-radius:15px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.signup-btn:hover{
+
+    background:#15803D;
+
+    transform:translateY(-3px);
+
+}
+
+.divider{
+
+    text-align:center;
+
+    margin:30px 0;
+
+    color:#6B7280;
+
+}
+
+.google-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    background:white;
+
+    border:2px solid #E5E7EB;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.google-btn:hover{
+
+    border-color:#22C55E;
+
+}
+
+.google-btn img{
+
+    width:22px;
+
+}
+
+.login-text{
+
+    text-align:center;
+
+    margin-top:30px;
+
+}
+
+.login-text a{
+
+    color:#22C55E;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.signup-page{
+
+grid-template-columns:1fr;
+
+}
+
+.signup-left{
+
+display:none;
+
+}
+
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<section class="signup-page">
+
+    <!-- LEFT SIDE -->
+
+    <div class="signup-left">
+
+        <div class="overlay">
+
+            <div class="brand-content">
+
+                <h1>🍱 Home Feast</h1>
+
+                <h2>
+                    Join India's Homemade
+                    Food Community
+                </h2>
+
+                <p>
+                    Connect with trusted home chefs
+                    and enjoy fresh, healthy meals
+                    made with love every day.
+                </p>
+
+                <div class="features">
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Healthy Homemade Meals
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Verified Home Chefs
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Fast Local Delivery
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="signup-right">
+
+        <div class="signup-card">
+
+            <a href="index.html"
+               class="back-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back To Home
+
+            </a>
+
+            <h2>Create Account 🚀</h2>
+
+            <p class="subtitle">
+
+                Sign up and start exploring
+                delicious homemade food.
+
+            </p>
+
+            <form id="signupForm">
+
+                <div class="input-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        id="name"
+                        type="text"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        id="phone"
+                        type="tel"
+                        placeholder="Enter phone number"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Create password"
+                            required>
+
+                        <i
+                            class="fa-solid fa-eye"
+                            id="togglePassword">
+                        </i>
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Confirm Password</label>
+
+                    <input
+                        id="confirmPassword"
+                        type="password"
+                        placeholder="Confirm password"
+                        required>
+
+                </div>
+
+                <button
+                    class="signup-btn"
+                    type="submit">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+
+            <button class="google-btn">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
+
+                Continue With Google
+
+            </button>
+
+            <p class="login-text">
+
+                Already have an account?
+
+                <a href="login.html">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const password =
+document.getElementById("password");
+
+const togglePassword =
+document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click",()=>{
+
+    if(password.type==="password"){
+
+        password.type="text";
+
+        togglePassword.classList.replace(
+            "fa-eye",
+            "fa-eye-slash"
+        );
+
+    }
+
+    else{
+
+        password.type="password";
+
+        togglePassword.classList.replace(
+            "fa-eye-slash",
+            "fa-eye"
+        );
+
+    }
+
+});
+
+
+document
+.getElementById("signupForm")
+.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+
+    const name=
+    document.getElementById("name").value.trim();
+
+    const email=
+    document.getElementById("email").value.trim();
+
+    const phone=
+    document.getElementById("phone").value.trim();
+
+    const password=
+    document.getElementById("password").value;
+
+    const confirmPassword=
+    document.getElementById("confirmPassword").value;
+
+    if(name.length<3){
+
+        alert("Name must contain at least 3 characters.");
+
+        return;
+
+    }
+
+    if(phone.length!==10){
+
+        alert("Enter a valid 10-digit phone number.");
+
+        return;
+
+    }
+
+    if(password.length<6){
+
+        alert("Password must contain at least 6 characters.");
+
+        return;
+
+    }
+
+    if(password!==confirmPassword){
+
+        alert("Passwords do not match.");
+
+        return;
+
+    }
+
+try {
+
+    const response = await fetch(
+        "http://localhost:5000/api/auth/register",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":"application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                name,
+                email,
+                phone,
+                password
+
+            })
+
+        }
+
+    );
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    if(response.ok){
+
+        window.location.href="login.html";
+
+    }
+
+}
+catch(error){
+
+    console.log(error);
+
+    alert("Registration Failed");
+
+}
+});
+document
+.querySelector(".google-btn")
+.addEventListener("click",()=>{
+
+    alert(
+        "Google Sign Up will be added in backend version."
+);
+
+});
+</script>
+
+</body>
+</html>
